@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(composer dump-autoload:*)",
+      "Bash(for:*)",
+      "Bash(do php -l \"$file\")",
+      "Bash(done)"
+    ]
+  }
+}
