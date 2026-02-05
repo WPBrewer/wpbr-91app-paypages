@@ -138,9 +138,9 @@ class Payment91Request {
 			),
 			'amount'          => (int) $order->get_total(),
 			'payTypes'        => $pay_types,
-			'redirectUrl'     => $this->gateway->return_url,
+			'redirectUrl'     => add_query_arg( 'order_id', $order->get_id(), $this->gateway->return_url ),
 			'callbackUrl'     => $this->gateway->notify_url,
-			'returnUrl'       => $this->gateway->return_url,
+			'returnUrl'       => add_query_arg( 'order_id', $order->get_id(), $this->gateway->return_url ),
 		);
 	}
 

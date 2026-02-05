@@ -60,9 +60,23 @@ class Payment91Response {
 	 */
 	public function return_handler() {
 		Plugin::log( 'return_handler called' );
-		Plugin::log( 'GET params: ' . wc_print_r( $_GET, true ) );
+		Plugin::log( 'request params: ' . wc_print_r( $_REQUEST, true ) );
 
-		// Get trade ID from URL parameters.
+		// Get order ID from URL parameters (we add this when creating payment).
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$order_id = isset( $_GET['order_id'] ) ? absint( $_GET['order_id'] ) : 0;
+
+		if ( $order_id ) {
+			$order = wc_get_order( $order_id );
+			if ( $order ) {
+				// Redirect to thank you page.
+				$redirect_url = $order->get_checkout_order_received_url();
+				wp_safe_redirect( $redirect_url );
+				exit;
+			}
+		}
+
+		// Fallback: try to get order from TradeId (for backward compatibility).
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$trade_id = isset( $_GET['TradeId'] ) ? sanitize_text_field( wp_unslash( $_GET['TradeId'] ) ) : '';
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -71,35 +85,26 @@ class Payment91Response {
 			$trade_id = sanitize_text_field( wp_unslash( $_GET['tradeId'] ) );
 		}
 
-		if ( empty( $trade_id ) ) {
-			Plugin::log( 'return_handler: No trade ID found', 'error' );
-			wp_safe_redirect( wc_get_checkout_url() );
-			exit;
+		if ( ! empty( $trade_id ) ) {
+			$gateway_settings = get_option( 'woocommerce_payment_91app_settings', array() );
+			$api              = new Payment91Api( $gateway_settings );
+			$query_result     = $api->query_transaction( $trade_id );
+
+			if ( $query_result ) {
+				$order_id = isset( $query_result['merchantOrderId'] ) ? $query_result['merchantOrderId'] : '';
+				$order    = wc_get_order( $order_id );
+
+				if ( $order ) {
+					$redirect_url = $order->get_checkout_order_received_url();
+					wp_safe_redirect( $redirect_url );
+					exit;
+				}
+			}
 		}
 
-		// Query transaction result.
-		$gateway_settings = get_option( 'woocommerce_payment_91app_settings', array() );
-		$api              = new Payment91Api( $gateway_settings );
-		$query_result     = $api->query_transaction( $trade_id );
-
-		if ( null === $query_result ) {
-			Plugin::log( 'return_handler: Failed to query transaction', 'error' );
-			wp_safe_redirect( wc_get_checkout_url() );
-			exit;
-		}
-
-		$order_id = isset( $query_result['merchantOrderId'] ) ? $query_result['merchantOrderId'] : '';
-		$order    = wc_get_order( $order_id );
-
-		if ( ! $order ) {
-			Plugin::log( 'return_handler: Order not found - ' . $order_id, 'error' );
-			wp_safe_redirect( wc_get_checkout_url() );
-			exit;
-		}
-
-		// Redirect to thank you page.
-		$redirect_url = Payment91Request::get_return_url( $order );
-		wp_safe_redirect( $redirect_url );
+		// No order found, redirect to checkout.
+		Plugin::log( 'return_handler: No order found', 'error' );
+		wp_safe_redirect( wc_get_checkout_url() );
 		exit;
 	}
 
@@ -267,20 +272,10 @@ class Payment91Response {
 		$order->update_meta_data( OrderMeta::TRADE_ID, $query_result['tradeId'] ?? '' );
 		$order->update_meta_data( OrderMeta::RECORD_STATUS, $query_result['recordStatus'] ?? '' );
 		$order->update_meta_data( OrderMeta::PAY_TYPE, $query_result['payType'] ?? '' );
-		$order->update_meta_data( OrderMeta::AUTH_CODE, $query_result['authCode'] ?? '' );
 
 		// Transaction time (convert from milliseconds).
 		if ( isset( $query_result['transactionTime'] ) ) {
 			$order->update_meta_data( OrderMeta::TRANSACTION_TIME, $query_result['transactionTime'] );
-		}
-
-		// Card info.
-		if ( isset( $query_result['cardInfo'] ) ) {
-			$first_six = $query_result['cardInfo']['firstSix'] ?? '';
-			$last_four = $query_result['cardInfo']['lastFour'] ?? '';
-			if ( ! empty( $first_six ) && ! empty( $last_four ) ) {
-				$order->update_meta_data( OrderMeta::CARD_INFO, $first_six . '******' . $last_four );
-			}
 		}
 
 		// Instalment info.
@@ -347,20 +342,6 @@ class Payment91Response {
 
 			$pay_type = $query_result['payType'] ?? '';
 			$note .= sprintf( __( '支付方式：%s', 'wpbr-91app-pay-pages' ), Payment91Api::get_pay_type_description( $pay_type ) ) . "\n";
-
-			// Card info.
-			if ( isset( $query_result['cardInfo'] ) ) {
-				$first_six = $query_result['cardInfo']['firstSix'] ?? '';
-				$last_four = $query_result['cardInfo']['lastFour'] ?? '';
-				if ( ! empty( $first_six ) && ! empty( $last_four ) ) {
-					$note .= sprintf( __( '卡號資訊：%s', 'wpbr-91app-pay-pages' ), $first_six . '******' . $last_four ) . "\n";
-				}
-			}
-
-			// Auth code.
-			if ( ! empty( $query_result['authCode'] ) ) {
-				$note .= sprintf( __( '授權碼：%s', 'wpbr-91app-pay-pages' ), $query_result['authCode'] ) . "\n";
-			}
 
 			// ATM info.
 			if ( isset( $query_result['atmInfo'] ) ) {

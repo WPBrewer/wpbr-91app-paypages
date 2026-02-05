@@ -231,17 +231,6 @@ abstract class GatewayBase extends \WC_Payment_Gateway {
 			echo '<tr><th>' . esc_html__( '付款網址', 'wpbr-91app-pay-pages' ) . '</th><td><a href="' . esc_url( $pay_page_url ) . '" target="_blank">' . esc_html__( '檢視', 'wpbr-91app-pay-pages' ) . '</a></td></tr>';
 		}
 
-		// Credit card info.
-		$card_info = $order->get_meta( OrderMeta::CARD_INFO );
-		if ( ! empty( $card_info ) ) {
-			echo '<tr><th>' . esc_html__( '卡號資訊', 'wpbr-91app-pay-pages' ) . '</th><td>' . esc_html( $card_info ) . '</td></tr>';
-		}
-
-		$auth_code = $order->get_meta( OrderMeta::AUTH_CODE );
-		if ( ! empty( $auth_code ) ) {
-			echo '<tr><th>' . esc_html__( '授權碼', 'wpbr-91app-pay-pages' ) . '</th><td>' . esc_html( $auth_code ) . '</td></tr>';
-		}
-
 		// ATM info.
 		$atm_bank_code = $order->get_meta( OrderMeta::ATM_BANK_CODE );
 		if ( ! empty( $atm_bank_code ) ) {
