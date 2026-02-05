@@ -101,6 +101,48 @@ class Payment91Api {
 	}
 
 	/**
+	 * Get the API base URL.
+	 *
+	 * @return string API base URL.
+	 */
+	public function get_api_url() {
+		return $this->base_url;
+	}
+
+	/**
+	 * Query transaction by merchant order ID.
+	 *
+	 * @param string $merchant_order_id Merchant order ID (e.g., "157-1").
+	 * @return array|null Transaction data or null on failure.
+	 */
+	public function query_transaction_by_merchant_order_id( $merchant_order_id ) {
+		$path      = '/v2/trades/';
+		$signature_uri = $this->base_url . $path;
+		$query = http_build_query(['merchantOrderId' => $merchant_order_id]);
+		$signature_uri .= '?' . $query;
+		$input_data = str_replace('?', '', parse_url($signature_uri, PHP_URL_PATH) . '?' . parse_url($signature_uri, PHP_URL_QUERY));
+
+		$signature = $this->create_signature( $input_data );
+
+		$headers = array(
+			'Content-Type'      => 'application/json; charset=UTF-8',
+			'N1-API-KEY'        => $this->api_key,
+			'N1-DATA-SIGNATURE' => $signature,
+		);
+
+		
+		$url      = $signature_uri;
+		$response = $this->send_request( $url, 'GET', $headers );
+
+		if ( is_wp_error( $response ) ) {
+			Plugin::log( 'query_transaction_by_merchant_order_id error: ' . $response->get_error_message(), 'error' );
+			return null;
+		}
+
+		return $response;
+	}
+
+	/**
 	 * Query transaction result.
 	 *
 	 * @param string $trade_id 91APP trade ID.

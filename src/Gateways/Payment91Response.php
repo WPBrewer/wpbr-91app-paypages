@@ -69,6 +69,9 @@ class Payment91Response {
 		if ( $order_id ) {
 			$order = wc_get_order( $order_id );
 			if ( $order ) {
+				// Try to save pending payment info (ATM/CVS) before redirecting.
+				$this->try_save_pending_payment_info( $order );
+
 				// Redirect to thank you page.
 				$redirect_url = $order->get_checkout_order_received_url();
 				wp_safe_redirect( $redirect_url );
@@ -107,6 +110,65 @@ class Payment91Response {
 		Plugin::log( 'return_handler: No order found', 'error' );
 		wp_safe_redirect( wc_get_checkout_url() );
 		exit;
+	}
+
+	/**
+	 * Try to save pending payment info for ATM/CVS orders.
+	 * Query 91APP API and save payment details if available.
+	 *
+	 * @param \WC_Order $order Order object.
+	 * @return void
+	 */
+	private function try_save_pending_payment_info( $order ) {
+		// Always query by merchantOrderId (not trade_id) because the customer may have re-initiated payment.
+		$serial_no = $order->get_meta( OrderMeta::ORDER_SERIAL_NO );
+		if ( ! $serial_no ) {
+			Plugin::log( sprintf( '[try_save_pending_payment_info] Order #%s has no serial_no, skipping', $order->get_id() ) );
+			return;
+		}
+
+		$merchant_order_id = $order->get_id() . '-' . $serial_no;
+		Plugin::log( sprintf( '[try_save_pending_payment_info] Order #%s, merchantOrderId: %s', $order->get_id(), $merchant_order_id ) );
+
+		$gateway_settings = get_option( 'woocommerce_payment_91app_settings', array() );
+		$api              = new Payment91Api( $gateway_settings );
+		$query_result     = $api->query_transaction_by_merchant_order_id( $merchant_order_id );
+
+		if ( ! $query_result || empty( $query_result['tradeId'] ) ) {
+			Plugin::log( '[try_save_pending_payment_info] No transaction found' );
+			return;
+		}
+
+		Plugin::log( sprintf( '[try_save_pending_payment_info] Found transaction: %s', wc_print_r( $query_result, true ) ) );
+
+		// Save transaction metadata to order.
+		$this->save_transaction_meta( $order, $query_result );
+
+		// Add order note with payment info for ATM/CVS.
+		$pay_type = $query_result['payType'] ?? '';
+
+		$payment_data = null;
+		if ( isset( $query_result['paymentDetails'][0]['data'] ) ) {
+			$payment_data = $query_result['paymentDetails'][0]['data'];
+		}
+		$expiry_date = '';
+		if ( isset( $query_result['expiryTime'] ) ) {
+			$expiry_date = wp_date( 'Y/m/d H:i:s', (int) ( $query_result['expiryTime'] / 1000 ) );
+		}
+
+		if ( 'ATM' === $pay_type && $payment_data ) {
+			$note  = "<<<91APP Payments - ATM 付款資訊>>>\n";
+			$note .= sprintf( __( '銀行代碼：%s', 'wpbr-91app-pay-pages' ), $payment_data['bankCode'] ?? '' ) . "\n";
+			$note .= sprintf( __( '銀行名稱：%s', 'wpbr-91app-pay-pages' ), $payment_data['bankName'] ?? '' ) . "\n";
+			$note .= sprintf( __( '虛擬帳號：%s', 'wpbr-91app-pay-pages' ), $payment_data['payCode'] ?? '' ) . "\n";
+			$note .= sprintf( __( '繳費期限：%s', 'wpbr-91app-pay-pages' ), $expiry_date ) . "\n";
+			$order->add_order_note( $note );
+		} elseif ( 'CVS' === $pay_type && $payment_data ) {
+			$note  = "<<<91APP Payments - 超商代碼付款資訊>>>\n";
+			$note .= sprintf( __( '繳費代碼：%s', 'wpbr-91app-pay-pages' ), $payment_data['payCode'] ?? '' ) . "\n";
+			$note .= sprintf( __( '繳費期限：%s', 'wpbr-91app-pay-pages' ), $expiry_date ) . "\n";
+			$order->add_order_note( $note );
+		}
 	}
 
 	/**
@@ -288,28 +350,40 @@ class Payment91Response {
 			$order->update_meta_data( OrderMeta::INSTALMENT_INFO, $query_result['instalmentInfo'] );
 		}
 
+		// Extract payment details data from paymentDetails[0].data.
+		$payment_data = null;
+		if ( isset( $query_result['paymentDetails'][0]['data'] ) ) {
+			$payment_data = $query_result['paymentDetails'][0]['data'];
+		}
+		$expiry_date = '';
+		if ( isset( $query_result['expiryTime'] ) ) {
+			$expiry_date = wp_date( 'Y/m/d H:i:s', (int) ( $query_result['expiryTime'] / 1000 ) );
+		}
+		$pay_type = $query_result['payType'] ?? '';
+
 		// ATM info.
-		if ( isset( $query_result['atmInfo'] ) ) {
-			$atm_info = $query_result['atmInfo'];
-			if ( ! empty( $atm_info['bankCode'] ) ) {
-				$order->update_meta_data( OrderMeta::ATM_BANK_CODE, $atm_info['bankCode'] );
+		if ( 'ATM' === $pay_type && $payment_data ) {
+			if ( ! empty( $payment_data['bankCode'] ) ) {
+				$order->update_meta_data( OrderMeta::ATM_BANK_CODE, $payment_data['bankCode'] );
 			}
-			if ( ! empty( $atm_info['virtualAccount'] ) ) {
-				$order->update_meta_data( OrderMeta::ATM_VIRTUAL_ACCOUNT, $atm_info['virtualAccount'] );
+			if ( ! empty( $payment_data['bankName'] ) ) {
+				$order->update_meta_data( OrderMeta::ATM_BANK_NAME, $payment_data['bankName'] );
 			}
-			if ( ! empty( $atm_info['expireDate'] ) ) {
-				$order->update_meta_data( OrderMeta::ATM_EXPIRE_DATE, $atm_info['expireDate'] );
+			if ( ! empty( $payment_data['payCode'] ) ) {
+				$order->update_meta_data( OrderMeta::ATM_VIRTUAL_ACCOUNT, $payment_data['payCode'] );
+			}
+			if ( ! empty( $expiry_date ) ) {
+				$order->update_meta_data( OrderMeta::ATM_EXPIRE_DATE, $expiry_date );
 			}
 		}
 
 		// CVS info.
-		if ( isset( $query_result['cvsInfo'] ) ) {
-			$cvs_info = $query_result['cvsInfo'];
-			if ( ! empty( $cvs_info['paymentCode'] ) ) {
-				$order->update_meta_data( OrderMeta::CVS_PAYMENT_CODE, $cvs_info['paymentCode'] );
+		if ( 'CVS' === $pay_type && $payment_data ) {
+			if ( ! empty( $payment_data['payCode'] ) ) {
+				$order->update_meta_data( OrderMeta::CVS_PAYMENT_CODE, $payment_data['payCode'] );
 			}
-			if ( ! empty( $cvs_info['expireDate'] ) ) {
-				$order->update_meta_data( OrderMeta::CVS_EXPIRE_DATE, $cvs_info['expireDate'] );
+			if ( ! empty( $expiry_date ) ) {
+				$order->update_meta_data( OrderMeta::CVS_EXPIRE_DATE, $expiry_date );
 			}
 		}
 
@@ -345,28 +419,39 @@ class Payment91Response {
 			$pay_type = $query_result['payType'] ?? '';
 			$note .= sprintf( __( '支付方式：%s', 'wpbr-91app-pay-pages' ), Payment91Api::get_pay_type_description( $pay_type ) ) . "\n";
 
+			// Extract payment details data from paymentDetails[0].data.
+			$payment_data = null;
+			if ( isset( $query_result['paymentDetails'][0]['data'] ) ) {
+				$payment_data = $query_result['paymentDetails'][0]['data'];
+			}
+			$expiry_date = '';
+			if ( isset( $query_result['expiryTime'] ) ) {
+				$expiry_date = wp_date( 'Y/m/d H:i:s', (int) ( $query_result['expiryTime'] / 1000 ) );
+			}
+
 			// ATM info.
-			if ( isset( $query_result['atmInfo'] ) ) {
-				$atm_info = $query_result['atmInfo'];
-				if ( ! empty( $atm_info['bankCode'] ) ) {
-					$note .= sprintf( __( '銀行代碼：%s', 'wpbr-91app-pay-pages' ), $atm_info['bankCode'] ) . "\n";
+			if ( 'ATM' === $pay_type && $payment_data ) {
+				if ( ! empty( $payment_data['bankCode'] ) ) {
+					$note .= sprintf( __( '銀行代碼：%s', 'wpbr-91app-pay-pages' ), $payment_data['bankCode'] ) . "\n";
 				}
-				if ( ! empty( $atm_info['virtualAccount'] ) ) {
-					$note .= sprintf( __( '虛擬帳號：%s', 'wpbr-91app-pay-pages' ), $atm_info['virtualAccount'] ) . "\n";
+				if ( ! empty( $payment_data['bankName'] ) ) {
+					$note .= sprintf( __( '銀行名稱：%s', 'wpbr-91app-pay-pages' ), $payment_data['bankName'] ) . "\n";
 				}
-				if ( ! empty( $atm_info['expireDate'] ) ) {
-					$note .= sprintf( __( '繳費期限：%s', 'wpbr-91app-pay-pages' ), $atm_info['expireDate'] ) . "\n";
+				if ( ! empty( $payment_data['payCode'] ) ) {
+					$note .= sprintf( __( '虛擬帳號：%s', 'wpbr-91app-pay-pages' ), $payment_data['payCode'] ) . "\n";
+				}
+				if ( ! empty( $expiry_date ) ) {
+					$note .= sprintf( __( '繳費期限：%s', 'wpbr-91app-pay-pages' ), $expiry_date ) . "\n";
 				}
 			}
 
 			// CVS info.
-			if ( isset( $query_result['cvsInfo'] ) ) {
-				$cvs_info = $query_result['cvsInfo'];
-				if ( ! empty( $cvs_info['paymentCode'] ) ) {
-					$note .= sprintf( __( '繳費代碼：%s', 'wpbr-91app-pay-pages' ), $cvs_info['paymentCode'] ) . "\n";
+			if ( 'CVS' === $pay_type && $payment_data ) {
+				if ( ! empty( $payment_data['payCode'] ) ) {
+					$note .= sprintf( __( '繳費代碼：%s', 'wpbr-91app-pay-pages' ), $payment_data['payCode'] ) . "\n";
 				}
-				if ( ! empty( $cvs_info['expireDate'] ) ) {
-					$note .= sprintf( __( '繳費期限：%s', 'wpbr-91app-pay-pages' ), $cvs_info['expireDate'] ) . "\n";
+				if ( ! empty( $expiry_date ) ) {
+					$note .= sprintf( __( '繳費期限：%s', 'wpbr-91app-pay-pages' ), $expiry_date ) . "\n";
 				}
 			}
 

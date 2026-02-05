@@ -66,6 +66,11 @@ class OrderMeta {
 	const ATM_BANK_CODE = '_91app_atm_bank_code';
 
 	/**
+	 * ATM bank name.
+	 */
+	const ATM_BANK_NAME = '_91app_atm_bank_name';
+
+	/**
 	 * ATM virtual account number.
 	 */
 	const ATM_VIRTUAL_ACCOUNT = '_91app_atm_virtual_account';
