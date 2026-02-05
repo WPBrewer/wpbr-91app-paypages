@@ -91,8 +91,9 @@ class Payment91Response {
 			$query_result     = $api->query_transaction( $trade_id );
 
 			if ( $query_result ) {
-				$order_id = isset( $query_result['merchantOrderId'] ) ? $query_result['merchantOrderId'] : '';
-				$order    = wc_get_order( $order_id );
+				$merchant_order_id = isset( $query_result['merchantOrderId'] ) ? $query_result['merchantOrderId'] : '';
+				$order_id          = Plugin::parse_merchant_order_id( $merchant_order_id );
+				$order             = wc_get_order( $order_id );
 
 				if ( $order ) {
 					$redirect_url = $order->get_checkout_order_received_url();
@@ -145,8 +146,9 @@ class Payment91Response {
 			exit;
 		}
 
-		$order_id = isset( $query_result['merchantOrderId'] ) ? $query_result['merchantOrderId'] : '';
-		$order    = wc_get_order( $order_id );
+		$merchant_order_id = isset( $query_result['merchantOrderId'] ) ? $query_result['merchantOrderId'] : '';
+		$order_id          = Plugin::parse_merchant_order_id( $merchant_order_id );
+		$order             = wc_get_order( $order_id );
 
 		if ( ! $order ) {
 			Plugin::log( 'notify_handler: Order not found - ' . $order_id, 'error' );

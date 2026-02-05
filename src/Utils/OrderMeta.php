@@ -84,4 +84,9 @@ class OrderMeta {
 	 * CVS payment expire date.
 	 */
 	const CVS_EXPIRE_DATE = '_91app_cvs_expire_date';
+
+	/**
+	 * Order serial number for payment retry.
+	 */
+	const ORDER_SERIAL_NO = '_91app_order_serial_no';
 }

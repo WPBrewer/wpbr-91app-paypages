@@ -13,6 +13,7 @@ use WPBrewer\Payment91\Gateways\ApplePay;
 use WPBrewer\Payment91\Gateways\Atm;
 use WPBrewer\Payment91\Gateways\Cvs;
 use WPBrewer\Payment91\Settings\SettingsTab;
+use WPBrewer\Payment91\Utils\OrderMeta;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -158,5 +159,45 @@ class Plugin {
 			}
 			self::$log->log( $level, $message, array( 'source' => 'wpbr-91app-pay-pages' ) );
 		}
+	}
+
+	/**
+	 * Build merchant order ID with sequence number.
+	 * Format: {order_id}-{sequence_number} (e.g., "157-1")
+	 *
+	 * @param int $order_id WooCommerce order ID.
+	 * @return string
+	 */
+	public static function build_merchant_order_id( $order_id ) {
+		$order = wc_get_order( $order_id );
+		if ( ! $order ) {
+			return (string) $order_id;
+		}
+
+		$serial_no = $order->get_meta( OrderMeta::ORDER_SERIAL_NO );
+
+		if ( $serial_no && $serial_no < 999 ) {
+			$serial_no += 1;
+		} else {
+			$serial_no = 1;
+		}
+
+		$order->update_meta_data( OrderMeta::ORDER_SERIAL_NO, $serial_no );
+		$order->save();
+
+		return $order_id . '-' . $serial_no;
+	}
+
+	/**
+	 * Parse merchant order ID to WooCommerce order ID.
+	 *
+	 * @param string $merchant_order_id Merchant order ID (e.g., "157-1").
+	 * @return string Real WooCommerce order ID.
+	 */
+	public static function parse_merchant_order_id( $merchant_order_id ) {
+		if ( strpos( $merchant_order_id, '-' ) !== false ) {
+			return explode( '-', $merchant_order_id )[0];
+		}
+		return $merchant_order_id;
 	}
 }

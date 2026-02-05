@@ -128,7 +128,7 @@ class Payment91Request {
 		);
 
 		return array(
-			'merchantOrderId' => (string) $order->get_id(),
+			'merchantOrderId' => Plugin::build_merchant_order_id( $order->get_id() ),
 			'expireTime'      => 15, // 15 minutes.
 			'productDetail'   => implode( "\n", $product_details ),
 			'cardHolder'      => array(
