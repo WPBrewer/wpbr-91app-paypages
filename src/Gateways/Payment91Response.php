@@ -156,8 +156,11 @@ class Payment91Response {
 			$expiry_date = wp_date( 'Y/m/d H:i:s', (int) ( $query_result['expiryTime'] / 1000 ) );
 		}
 
+		$merchant_order_id_value = $query_result['merchantOrderId'] ?? '';
+
 		if ( 'ATM' === $pay_type && $payment_data ) {
 			$note  = "<<<91APP Payments - ATM 付款資訊>>>\n";
+			$note .= sprintf( __( '商店訂單編號：%s', 'wpbr-91app-pay-pages' ), $merchant_order_id_value ) . "\n";
 			$note .= sprintf( __( '銀行代碼：%s', 'wpbr-91app-pay-pages' ), $payment_data['bankCode'] ?? '' ) . "\n";
 			$note .= sprintf( __( '銀行名稱：%s', 'wpbr-91app-pay-pages' ), $payment_data['bankName'] ?? '' ) . "\n";
 			$note .= sprintf( __( '虛擬帳號：%s', 'wpbr-91app-pay-pages' ), $payment_data['payCode'] ?? '' ) . "\n";
@@ -165,6 +168,7 @@ class Payment91Response {
 			$order->add_order_note( $note );
 		} elseif ( 'CVS' === $pay_type && $payment_data ) {
 			$note  = "<<<91APP Payments - 超商代碼付款資訊>>>\n";
+			$note .= sprintf( __( '商店訂單編號：%s', 'wpbr-91app-pay-pages' ), $merchant_order_id_value ) . "\n";
 			$note .= sprintf( __( '繳費代碼：%s', 'wpbr-91app-pay-pages' ), $payment_data['payCode'] ?? '' ) . "\n";
 			$note .= sprintf( __( '繳費期限：%s', 'wpbr-91app-pay-pages' ), $expiry_date ) . "\n";
 			$order->add_order_note( $note );
@@ -409,6 +413,7 @@ class Payment91Response {
 		}
 
 		$note = "<<<91APP Payments>>>\n";
+		$note .= sprintf( __( '商店訂單編號：%s', 'wpbr-91app-pay-pages' ), $query_result['merchantOrderId'] ?? '' ) . "\n";
 		$note .= sprintf( __( '交易狀態：%s', 'wpbr-91app-pay-pages' ), $status_desc ) . "\n";
 		$note .= sprintf( __( '91APP Payments 交易編號：%s', 'wpbr-91app-pay-pages' ), $trade_id ) . "\n";
 
