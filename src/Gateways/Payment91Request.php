@@ -114,7 +114,7 @@ class Payment91Request {
 		}
 
 		// Get customer name.
-		$customer_name = trim( $order->get_billing_first_name() . ' ' . $order->get_billing_last_name() );
+		$customer_name = trim(  $order->get_billing_last_name() . $order->get_billing_first_name() );
 		if ( empty( $customer_name ) ) {
 			$customer_name = $order->get_billing_company();
 		}
