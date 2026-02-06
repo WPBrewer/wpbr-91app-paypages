@@ -284,8 +284,13 @@ class Payment91Response {
 		// Complete payment.
 		$order->payment_complete( $trade_id );
 
-		// Update to configured success status if different from completed.
-		$success_status = $settings['order_status_completed'] ?? 'processing';
+		// Determine success status.
+		$virtual_complete = $settings['virtual_order_complete'] ?? 'no';
+		if ( 'yes' === $virtual_complete && ! $order->needs_shipping_address() ) {
+			$success_status = 'completed';
+		} else {
+			$success_status = 'processing';
+		}
 		if ( ! $order->has_status( $success_status ) ) {
 			$order->update_status( $success_status );
 		}

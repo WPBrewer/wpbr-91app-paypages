@@ -323,10 +323,10 @@ abstract class GatewayBase extends \WC_Payment_Gateway {
 			'api_key'                => $this->get_shared_setting( 'api_key' ),
 			'api_secret'             => $this->get_shared_setting( 'api_secret' ),
 			'test_mode'              => $this->get_shared_setting( 'test_mode' ),
-			'order_status_pending'   => $this->get_shared_setting( 'order_status_pending', 'pending' ),
-			'order_status_completed' => $this->get_shared_setting( 'order_status_completed', 'processing' ),
-			'order_status_failed'    => $this->get_shared_setting( 'order_status_failed', 'failed' ),
-			'debug'                  => $this->get_shared_setting( 'debug' ),
+			'order_status_pending'      => 'on-hold',
+			'order_status_failed'       => $this->get_shared_setting( 'order_status_failed', 'failed' ),
+			'virtual_order_complete'    => $this->get_shared_setting( 'virtual_order_complete', 'no' ),
+			'debug'                     => $this->get_shared_setting( 'debug' ),
 		);
 	}
 }

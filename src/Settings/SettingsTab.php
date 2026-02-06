@@ -81,28 +81,6 @@ class SettingsTab extends \WC_Settings_Page {
 				'id'    => 'payment_91app_order_status_settings',
 			),
 			array(
-				'title'   => __( '待付款狀態', 'wpbr-91app-pay-pages' ),
-				'type'    => 'select',
-				'desc'    => __( '客戶前往付款時的訂單狀態', 'wpbr-91app-pay-pages' ),
-				'id'      => 'woocommerce_payment_91app_settings[order_status_pending]',
-				'default' => 'pending',
-				'options' => array(
-					'pending' => _x( '待付款', 'Order status', 'wpbr-91app-pay-pages' ),
-					'on-hold' => _x( '保留中', 'Order status', 'wpbr-91app-pay-pages' ),
-				),
-			),
-			array(
-				'title'   => __( '付款成功狀態', 'wpbr-91app-pay-pages' ),
-				'type'    => 'select',
-				'desc'    => __( '付款成功後的訂單狀態', 'wpbr-91app-pay-pages' ),
-				'id'      => 'woocommerce_payment_91app_settings[order_status_completed]',
-				'default' => 'processing',
-				'options' => array(
-					'processing' => _x( '處理中', 'Order status', 'wpbr-91app-pay-pages' ),
-					'completed'  => _x( '已完成', 'Order status', 'wpbr-91app-pay-pages' ),
-				),
-			),
-			array(
 				'title'   => __( '付款失敗狀態', 'wpbr-91app-pay-pages' ),
 				'type'    => 'select',
 				'desc'    => __( '付款失敗後的訂單狀態', 'wpbr-91app-pay-pages' ),
@@ -116,11 +94,19 @@ class SettingsTab extends \WC_Settings_Page {
 			),
 
 			array(
+				'title'   => __( '虛擬商品自動完成', 'wpbr-91app-pay-pages' ),
+				'type'    => 'checkbox',
+				'desc'    => __( '虛擬商品付款成功後，自動將訂單狀態設定為「完成」', 'wpbr-91app-pay-pages' ),
+				'id'      => 'woocommerce_payment_91app_settings[virtual_order_complete]',
+				'default' => 'no',
+			),
+
+			array(
 				'type' => 'sectionend',
 				'id'   => 'payment_91app_order_status_settings',
 			),
 
-			array( 
+			array(
 				'title' => __( 'API Settings', 'wpbr-91app-pay-pages' ),
 				'type' => 'title',
 				'id' => 'payment_91app_api_settings',
