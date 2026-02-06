@@ -55,6 +55,18 @@ abstract class GatewayBase extends \WC_Payment_Gateway {
 	abstract public function get_pay_type(): string;
 
 	/**
+	 * Get the payType config array for API request.
+	 * Override in subclasses to add extra parameters (e.g. expiry).
+	 *
+	 * @return array
+	 */
+	public function get_pay_type_config(): array {
+		return array(
+			'PayType' => $this->get_pay_type(),
+		);
+	}
+
+	/**
 	 * Get the Gateway ID constant.
 	 *
 	 * @return string Gateway ID.

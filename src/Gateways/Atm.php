@@ -52,6 +52,21 @@ class Atm extends GatewayBase {
 	}
 
 	/**
+	 * Get the payType config array with ATM expiry days.
+	 *
+	 * @return array
+	 */
+	public function get_pay_type_config(): array {
+		return array(
+			'PayType' => self::PAY_TYPE,
+			'data'    => array(
+				'expiresAfterDays' => max( 1, (int) $this->get_option( 'expire_days', 7 ) ),
+				'bankCode'         => '013',
+			),
+		);
+	}
+
+	/**
 	 * Get the Gateway ID.
 	 *
 	 * @return string Gateway ID.

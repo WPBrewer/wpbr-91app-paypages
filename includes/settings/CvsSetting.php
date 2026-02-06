@@ -37,4 +37,17 @@ return array(
 		'desc_tip'    => true,
 	),
 
+	'expire_hours' => array(
+		'title'             => __( '繳費期限（小時）', 'wpbr-91app-pay-pages' ),
+		'type'              => 'number',
+		'description'       => __( '繳費代碼的有效時數，最短 2 小時，最長 168 小時', 'wpbr-91app-pay-pages' ),
+		'default'           => '72',
+		'desc_tip'          => true,
+		'custom_attributes' => array(
+			'min'  => '2',
+			'max'  => '168',
+			'step' => '1',
+		),
+	),
+
 );

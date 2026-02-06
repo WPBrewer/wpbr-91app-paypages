@@ -55,6 +55,23 @@ class Cvs extends GatewayBase {
 	}
 
 	/**
+	 * Get the payType config array with CVS expiry hours.
+	 *
+	 * @return array
+	 */
+	public function get_pay_type_config(): array {
+		$hours = (int) $this->get_option( 'expire_hours', 72 );
+		$hours = max( 2, min( 168, $hours ) );
+		return array(
+			'PayType' => self::PAY_TYPE,
+			'data'    => array(
+				'expiresAfterHours' => $hours,
+				'cvsType' => 'SevenEleven',
+			),
+		);
+	}
+
+	/**
 	 * Get the Gateway ID.
 	 *
 	 * @return string Gateway ID.

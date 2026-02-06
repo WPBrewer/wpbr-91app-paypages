@@ -119,28 +119,33 @@ class Payment91Request {
 			$customer_name = $order->get_billing_company();
 		}
 
-		// Build payTypes array with the specific payment type from the gateway.
-		$pay_type = $this->gateway->get_pay_type();
+		// Build payTypes array with the specific payment type config from the gateway.
 		$pay_types = array(
-			array(
-				'PayType' => $pay_type,
-			),
+			$this->gateway->get_pay_type_config(),
 		);
 
 		return array(
 			'merchantOrderId' => Plugin::build_merchant_order_id( $order->get_id() ),
-			'expireTime'      => 15, // 15 minutes.
 			'productDetail'   => implode( "\n", $product_details ),
-			'cardHolder'      => array(
-				'phoneNumber' => $order->get_billing_phone(),
-				'name'        => $customer_name,
-				'email'       => $order->get_billing_email(),
-			),
 			'amount'          => (int) $order->get_total(),
 			'payTypes'        => $pay_types,
 			'redirectUrl'     => add_query_arg( 'order_id', $order->get_id(), $this->gateway->return_url ),
 			'callbackUrl'     => $this->gateway->notify_url,
 			'returnUrl'       => add_query_arg( 'order_id', $order->get_id(), $this->gateway->return_url ),
+			'consumerInfo'    => array(
+				'phoneNumber' => array(
+					'isRequired' => true,
+					'displayValue'      => $order->get_billing_phone(),
+				),
+				'name'        => array(
+					'isRequired' => true,
+					'displayValue'      => $customer_name,
+				),
+				'email'       => array(
+					'isRequired' => true,
+					'displayValue'      => $order->get_billing_email(),
+				),
+			),
 		);
 	}
 
