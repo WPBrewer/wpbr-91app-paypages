@@ -7,6 +7,7 @@
 
 namespace WPBrewer\Payment91;
 
+use WPBrewer\Payment91\Admin\OrderMetaBoxes;
 use WPBrewer\Payment91\Gateways\Payment91Response;
 use WPBrewer\Payment91\Gateways\CreditCard;
 use WPBrewer\Payment91\Gateways\ApplePay;
@@ -117,6 +118,9 @@ class Plugin {
 
 		// Initialize response handler for webhooks.
 		Payment91Response::init();
+
+		// Initialize admin order meta boxes.
+		OrderMetaBoxes::init();
 	}
 
 	/**

@@ -1,0 +1,48 @@
+#payment-91app-order-meta-boxes .inside {
+	padding: 0px;
+	margin: 0px;
+}
+
+#payment-91app-order-meta-boxes .inside table {
+	width: 100%;
+}
+
+#payment-91app-order-meta-boxes th, #payment-91app-order-meta-boxes td {
+	text-align: left;
+	padding: 3px;
+}
+
+#payment-91app-order-meta-boxes tr:nth-child(odd) {
+	background-color: #ccc;
+}
+
+#payment-91app-order-meta-boxes tr td:first-child {
+	width: 80px;
+}
+
+.payment-91app-status-success {
+	background: #28a745;
+	color: #fff;
+	padding: 3px;
+	border-radius: 5px;
+	vertical-align: middle;
+	font-size: 12px;
+}
+
+.payment-91app-status-pending {
+	background: #ffc107;
+	color: #212529;
+	padding: 3px;
+	border-radius: 5px;
+	vertical-align: middle;
+	font-size: 12px;
+}
+
+.payment-91app-status-failed {
+	background: #dc3545;
+	color: #fff;
+	padding: 3px;
+	border-radius: 5px;
+	vertical-align: middle;
+	font-size: 12px;
+}
