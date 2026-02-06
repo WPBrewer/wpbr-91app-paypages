@@ -92,8 +92,8 @@ class Plugin {
 		add_filter( 'plugin_action_links_' . PAYMENT91_BASENAME, array( self::get_instance(), 'add_action_links' ) );
 		add_filter( 'woocommerce_payment_gateways', array( self::get_instance(), 'add_payment_gateways' ) );
 
-		// Initialize shared settings tab.
-		SettingsTab::init();
+		// Register settings tab under WooCommerce > Settings.
+		add_filter( 'woocommerce_get_settings_pages', array( self::get_instance(), 'add_settings_tab' ) );
 	}
 
 	/**
@@ -131,9 +131,20 @@ class Plugin {
 	 */
 	public function add_action_links( $links ) {
 		$setting_links = array(
-			'<a href="' . admin_url( 'admin.php?page=wc-settings&tab=checkout&section=payment_91app' ) . '">' . esc_html__( '設定', 'wpbr-91app-pay-pages' ) . '</a>',
+			'<a href="' . admin_url( 'admin.php?page=wc-settings&tab=payment_91app&section=payment' ) . '">' . esc_html__( '設定', 'wpbr-91app-pay-pages' ) . '</a>',
 		);
 		return array_merge( $links, $setting_links );
+	}
+
+	/**
+	 * Add 91APP Payments settings tab to WooCommerce settings.
+	 *
+	 * @param array $settings Existing settings pages.
+	 * @return array
+	 */
+	public function add_settings_tab( $settings ) {
+		$settings[] = new SettingsTab();
+		return $settings;
 	}
 
 	/**
