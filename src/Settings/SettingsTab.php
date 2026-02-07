@@ -2,10 +2,10 @@
 /**
  * SettingsTab class file
  *
- * @package wpbr-91app-pay-pages
+ * @package wpbr-91app-paypages
  */
 
-namespace WPBrewer\Payment91\Settings;
+namespace WPBrewer\Payment91\PayPages\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -25,7 +25,7 @@ class SettingsTab extends \WC_Settings_Page {
 	 */
 	public function __construct() {
 		$this->id    = self::SETTINGS_ID;
-		$this->label = __( '91APP Payments', 'wpbr-91app-pay-pages' );
+		$this->label = __( '91APP Payments', 'wpbr-91app-paypages' );
 
 		add_action( 'woocommerce_settings_' . $this->id, array( $this, 'output' ) );
 		add_action( 'woocommerce_settings_save_' . $this->id, array( $this, 'save' ) );
@@ -44,7 +44,7 @@ class SettingsTab extends \WC_Settings_Page {
 	public function payment_sections( $sections ) {
 		unset( $sections[''] );
 		if ( is_array( $sections ) && ! array_key_exists( 'payment', $sections ) ) {
-			$sections['payment'] = __( '付款設定', 'wpbr-91app-pay-pages' );
+			$sections['payment'] = __( '付款設定', 'wpbr-91app-paypages' );
 		}
 		return $sections;
 	}
@@ -57,17 +57,17 @@ class SettingsTab extends \WC_Settings_Page {
 	public function get_settings_for_payment_section() {
 		return array(
 			array(
-				'title' => __( 'General Settings', 'wpbr-91app-pay-pages' ),
+				'title' => __( 'General Settings', 'wpbr-91app-paypages' ),
 				'type'  => 'title',
 				'id'    => 'payment_91app_general_settings',
 			),
 			array(
-				'title'    => __( 'Debug Log', 'wpbr-91app-pay-pages' ),
+				'title'    => __( 'Debug Log', 'wpbr-91app-paypages' ),
 				'type'     => 'checkbox',
 				'default'  => 'yes',
-				'desc'     => __( 'Log 91APP payment message', 'wpbr-91app-pay-pages' ),
+				'desc'     => __( 'Log 91APP payment message', 'wpbr-91app-paypages' ),
 				/* translators:  %s is the WooCommerce log page url */
-				'desc_tip' => sprintf( __( 'You Can find logs with source name <strong>wpbr-91app-pay-pages</strong> at <strong>WooCommerce -> Status -> Logs</strong>. %s', 'wpbr-91app-pay-pages' ), $this->get_log_link() ),
+				'desc_tip' => sprintf( __( 'You Can find logs with source name <strong>wpbr-91app-paypages</strong> at <strong>WooCommerce -> Status -> Logs</strong>. %s', 'wpbr-91app-paypages' ), $this->get_log_link() ),
 				'id'       => 'payment_91app_debug_log_enabled',
 			),
 			array(
@@ -75,28 +75,28 @@ class SettingsTab extends \WC_Settings_Page {
 				'id'   => 'payment_91app_general_settings',
 			),
 			array(
-				'title' => __( '訂單狀態設定', 'wpbr-91app-pay-pages' ),
+				'title' => __( '訂單狀態設定', 'wpbr-91app-paypages' ),
 				'type'  => 'title',
-				'desc'  => __( '設定不同付款結果對應的訂單狀態', 'wpbr-91app-pay-pages' ),
+				'desc'  => __( '設定不同付款結果對應的訂單狀態', 'wpbr-91app-paypages' ),
 				'id'    => 'payment_91app_order_status_settings',
 			),
 			array(
-				'title'   => __( '付款失敗狀態', 'wpbr-91app-pay-pages' ),
+				'title'   => __( '付款失敗狀態', 'wpbr-91app-paypages' ),
 				'type'    => 'select',
-				'desc'    => __( '付款失敗後的訂單狀態', 'wpbr-91app-pay-pages' ),
+				'desc'    => __( '付款失敗後的訂單狀態', 'wpbr-91app-paypages' ),
 				'id'      => 'woocommerce_payment_91app_settings[order_status_failed]',
 				'default' => 'failed',
 				'options' => array(
-					'failed'    => _x( '失敗', 'Order status', 'wpbr-91app-pay-pages' ),
-					'cancelled' => _x( '已取消', 'Order status', 'wpbr-91app-pay-pages' ),
-					'on-hold'   => _x( '保留中', 'Order status', 'wpbr-91app-pay-pages' ),
+					'failed'    => _x( '失敗', 'Order status', 'wpbr-91app-paypages' ),
+					'cancelled' => _x( '已取消', 'Order status', 'wpbr-91app-paypages' ),
+					'on-hold'   => _x( '保留中', 'Order status', 'wpbr-91app-paypages' ),
 				),
 			),
 
 			array(
-				'title'   => __( '虛擬商品自動完成', 'wpbr-91app-pay-pages' ),
+				'title'   => __( '虛擬商品自動完成', 'wpbr-91app-paypages' ),
 				'type'    => 'checkbox',
-				'desc'    => __( '虛擬商品付款成功後，自動將訂單狀態設定為「完成」', 'wpbr-91app-pay-pages' ),
+				'desc'    => __( '虛擬商品付款成功後，自動將訂單狀態設定為「完成」', 'wpbr-91app-paypages' ),
 				'id'      => 'woocommerce_payment_91app_settings[virtual_order_complete]',
 				'default' => 'no',
 			),
@@ -107,30 +107,30 @@ class SettingsTab extends \WC_Settings_Page {
 			),
 
 			array(
-				'title' => __( 'API Settings', 'wpbr-91app-pay-pages' ),
+				'title' => __( 'API Settings', 'wpbr-91app-paypages' ),
 				'type' => 'title',
 				'id' => 'payment_91app_api_settings',
 			),
 			array(
-				'title'   => __( '測試模式', 'wpbr-91app-pay-pages' ),
+				'title'   => __( '測試模式', 'wpbr-91app-paypages' ),
 				'type'    => 'checkbox',
-				'desc'    => __( '啟用測試模式（使用測試環境 API）', 'wpbr-91app-pay-pages' ),
+				'desc'    => __( '啟用測試模式（使用測試環境 API）', 'wpbr-91app-paypages' ),
 				'id'      => 'woocommerce_payment_91app_settings[test_mode]',
 				'default' => 'yes',
 			),
 
 			array(
-				'title'   => __( 'API Key', 'wpbr-91app-pay-pages' ),
+				'title'   => __( 'API Key', 'wpbr-91app-paypages' ),
 				'type'    => 'text',
-				'desc'    => __( '91APP Payments 提供的 N1 API KEY', 'wpbr-91app-pay-pages' ),
+				'desc'    => __( '91APP Payments 提供的 N1 API KEY', 'wpbr-91app-paypages' ),
 				'id'      => 'woocommerce_payment_91app_settings[api_key]',
 				'default' => '',
 			),
 
 			array(
-				'title'   => __( 'API Secret', 'wpbr-91app-pay-pages' ),
+				'title'   => __( 'API Secret', 'wpbr-91app-paypages' ),
 				'type'    => 'password',
-				'desc'    => __( '91APP Payments 提供的 Shared Secret', 'wpbr-91app-pay-pages' ),
+				'desc'    => __( '91APP Payments 提供的 Shared Secret', 'wpbr-91app-paypages' ),
 				'id'      => 'woocommerce_payment_91app_settings[api_secret]',
 				'default' => '',
 			),
@@ -201,6 +201,6 @@ class SettingsTab extends \WC_Settings_Page {
 	 * Get debug logs url.
 	 */
 	private function get_log_link() {
-		return '<a href="' . esc_url( admin_url( 'admin.php?page=wc-status&tab=logs' ) ) . '" target="_blank">' . __( 'View logs', 'wpbr-91app-pay-pages' ) . '</a>';
+		return '<a href="' . esc_url( admin_url( 'admin.php?page=wc-status&tab=logs' ) ) . '" target="_blank">' . __( 'View logs', 'wpbr-91app-paypages' ) . '</a>';
 	}
 }

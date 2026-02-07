@@ -1,10 +1,10 @@
 {
-    "name": "wpbrewer/wpbr-91app-pay-pages",
+    "name": "wpbrewer/wpbr-91app-paypages",
     "description": "91APP Pay Pages Payment Gateway for WooCommerce",
     "type": "wordpress-plugin",
     "autoload": {
         "psr-4": {
-            "WPBrewer\\Payment91\\": "src/"
+            "WPBrewer\\Payment91\\PayPages\\": "src/"
         }
     },
     "authors": [

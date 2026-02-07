@@ -2,12 +2,12 @@
 /**
  * Payment91 API class file
  *
- * @package wpbr-91app-pay-pages
+ * @package wpbr-91app-paypages
  */
 
-namespace WPBrewer\Payment91\Api;
+namespace WPBrewer\Payment91\PayPages\Api;
 
-use WPBrewer\Payment91\Plugin;
+use WPBrewer\Payment91\PayPages\Plugin;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -240,7 +240,7 @@ class Payment91Api {
 		);
 
 		if ( 'POST' === $method && ! empty( $body ) ) {
-			$args['body'] = wp_json_encode( $body );
+			$args['body'] = json_encode( $body );
 		}
 
 		$response = wp_remote_request( $url, $args );
@@ -260,7 +260,7 @@ class Payment91Api {
 				'api_error',
 				sprintf(
 					/* translators: %1$d: HTTP status code, %2$s: response body */
-					__( 'API 請求失敗。HTTP 狀態碼: %1$d, 回應: %2$s', 'wpbr-91app-pay-pages' ),
+					__( 'API 請求失敗。HTTP 狀態碼: %1$d, 回應: %2$s', 'wpbr-91app-paypages' ),
 					$http_code,
 					$body
 				)
@@ -278,17 +278,17 @@ class Payment91Api {
 	 */
 	public static function get_status_description( $status ) {
 		$statuses = array(
-			1 => __( '待付款', 'wpbr-91app-pay-pages' ),
-			2 => __( '付款失敗', 'wpbr-91app-pay-pages' ),
-			3 => __( '付款取消', 'wpbr-91app-pay-pages' ),
-			4 => __( '付款成功', 'wpbr-91app-pay-pages' ),
+			1 => __( '待付款', 'wpbr-91app-paypages' ),
+			2 => __( '付款失敗', 'wpbr-91app-paypages' ),
+			3 => __( '付款取消', 'wpbr-91app-paypages' ),
+			4 => __( '付款成功', 'wpbr-91app-paypages' ),
 		);
 
 		if ( (int) $status >= 4 ) {
 			return $statuses[4];
 		}
 
-		return isset( $statuses[ $status ] ) ? $statuses[ $status ] : __( '未知狀態', 'wpbr-91app-pay-pages' );
+		return isset( $statuses[ $status ] ) ? $statuses[ $status ] : __( '未知狀態', 'wpbr-91app-paypages' );
 	}
 
 	/**
@@ -299,10 +299,10 @@ class Payment91Api {
 	 */
 	public static function get_pay_type_description( $pay_type ) {
 		$types = array(
-			'CreditCard' => __( '信用卡', 'wpbr-91app-pay-pages' ),
-			'ApplePay'   => __( 'Apple Pay', 'wpbr-91app-pay-pages' ),
-			'ATM'        => __( 'ATM 轉帳', 'wpbr-91app-pay-pages' ),
-			'CVS'        => __( '超商代碼', 'wpbr-91app-pay-pages' ),
+			'CreditCard' => __( '信用卡', 'wpbr-91app-paypages' ),
+			'ApplePay'   => __( 'Apple Pay', 'wpbr-91app-paypages' ),
+			'ATM'        => __( 'ATM 轉帳', 'wpbr-91app-paypages' ),
+			'CVS'        => __( '超商代碼', 'wpbr-91app-paypages' ),
 		);
 
 		return isset( $types[ $pay_type ] ) ? $types[ $pay_type ] : $pay_type;

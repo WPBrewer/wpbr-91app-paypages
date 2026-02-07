@@ -2,17 +2,17 @@
 /**
  * OrderMetaBoxes class file
  *
- * @package wpbr-91app-pay-pages
+ * @package wpbr-91app-paypages
  */
 
-namespace WPBrewer\Payment91\Admin;
+namespace WPBrewer\Payment91\PayPages\Admin;
 
 defined( 'ABSPATH' ) || exit;
 
 use Automattic\WooCommerce\Internal\DataStores\Orders\CustomOrdersTableController;
-use WPBrewer\Payment91\Api\Payment91Api;
-use WPBrewer\Payment91\Plugin;
-use WPBrewer\Payment91\Utils\OrderMeta;
+use WPBrewer\Payment91\PayPages\Api\Payment91Api;
+use WPBrewer\Payment91\PayPages\Plugin;
+use WPBrewer\Payment91\PayPages\Utils\OrderMeta;
 
 /**
  * OrderMetaBoxes class for displaying payment details in order admin.
@@ -91,7 +91,7 @@ class OrderMetaBoxes {
 
 		add_meta_box(
 			'payment-91app-order-meta-boxes',
-			__( '91APP Payments Detail', 'wpbr-91app-pay-pages' ),
+			__( '91APP Payments Detail', 'wpbr-91app-paypages' ),
 			array(
 				self::get_instance(),
 				'render_meta_box',
@@ -133,39 +133,39 @@ class OrderMetaBoxes {
 		echo '<table>';
 
 		// Merchant Order ID.
-		echo '<tr><td><strong>' . esc_html__( '商店訂單編號', 'wpbr-91app-pay-pages' ) . '</strong></td><td>' . esc_html( $merchant_order_id ) . '</td></tr>';
+		echo '<tr><td><strong>' . esc_html__( '商店訂單編號', 'wpbr-91app-paypages' ) . '</strong></td><td>' . esc_html( $merchant_order_id ) . '</td></tr>';
 
 		// Trade ID.
-		echo '<tr><td><strong>' . esc_html__( '交易編號', 'wpbr-91app-pay-pages' ) . '</strong></td><td>' . esc_html( $trade_id ) . '</td></tr>';
+		echo '<tr><td><strong>' . esc_html__( '交易編號', 'wpbr-91app-paypages' ) . '</strong></td><td>' . esc_html( $trade_id ) . '</td></tr>';
 
 		// Pay Type.
-		echo '<tr><td><strong>' . esc_html__( '支付方式', 'wpbr-91app-pay-pages' ) . '</strong></td><td>' . esc_html( $pay_type ? Payment91Api::get_pay_type_description( $pay_type ) : '' ) . '</td></tr>';
+		echo '<tr><td><strong>' . esc_html__( '支付方式', 'wpbr-91app-paypages' ) . '</strong></td><td>' . esc_html( $pay_type ? Payment91Api::get_pay_type_description( $pay_type ) : '' ) . '</td></tr>';
 
 		// Record Status.
 		if ( '' !== $record_status ) {
 			$status_desc  = Payment91Api::get_status_description( $record_status );
 			$status_class = (int) $record_status >= 4 ? 'success' : ( 1 === (int) $record_status ? 'pending' : 'failed' );
-			echo '<tr><td><strong>' . esc_html__( '付款狀態', 'wpbr-91app-pay-pages' ) . '</strong></td><td><span class="payment-91app-status-' . esc_attr( $status_class ) . '">' . esc_html( $status_desc ) . '</span></td></tr>';
+			echo '<tr><td><strong>' . esc_html__( '付款狀態', 'wpbr-91app-paypages' ) . '</strong></td><td><span class="payment-91app-status-' . esc_attr( $status_class ) . '">' . esc_html( $status_desc ) . '</span></td></tr>';
 		} else {
-			echo '<tr><td><strong>' . esc_html__( '付款狀態', 'wpbr-91app-pay-pages' ) . '</strong></td><td></td></tr>';
+			echo '<tr><td><strong>' . esc_html__( '付款狀態', 'wpbr-91app-paypages' ) . '</strong></td><td></td></tr>';
 		}
 
 		// Transaction Time.
-		echo '<tr><td><strong>' . esc_html__( '付款時間', 'wpbr-91app-pay-pages' ) . '</strong></td><td>' . esc_html( $transaction_time_display ) . '</td></tr>';
+		echo '<tr><td><strong>' . esc_html__( '付款時間', 'wpbr-91app-paypages' ) . '</strong></td><td>' . esc_html( $transaction_time_display ) . '</td></tr>';
 
 		// ATM specific fields.
 		if ( 'ATM' === $pay_type ) {
-			echo '<tr><td><strong>' . esc_html__( '銀行代碼', 'wpbr-91app-pay-pages' ) . '</strong></td><td>' . esc_html( $order->get_meta( OrderMeta::ATM_BANK_CODE ) ) . '</td></tr>';
-			echo '<tr><td><strong>' . esc_html__( '銀行名稱', 'wpbr-91app-pay-pages' ) . '</strong></td><td>' . esc_html( $order->get_meta( OrderMeta::ATM_BANK_NAME ) ) . '</td></tr>';
-			echo '<tr><td><strong>' . esc_html__( '虛擬帳號', 'wpbr-91app-pay-pages' ) . '</strong></td><td>' . esc_html( $order->get_meta( OrderMeta::ATM_VIRTUAL_ACCOUNT ) ) . '</td></tr>';
-			echo '<tr><td><strong>' . esc_html__( '繳費期限', 'wpbr-91app-pay-pages' ) . '</strong></td><td>' . esc_html( $order->get_meta( OrderMeta::ATM_EXPIRE_DATE ) ) . '</td></tr>';
+			echo '<tr><td><strong>' . esc_html__( '銀行代碼', 'wpbr-91app-paypages' ) . '</strong></td><td>' . esc_html( $order->get_meta( OrderMeta::ATM_BANK_CODE ) ) . '</td></tr>';
+			echo '<tr><td><strong>' . esc_html__( '銀行名稱', 'wpbr-91app-paypages' ) . '</strong></td><td>' . esc_html( $order->get_meta( OrderMeta::ATM_BANK_NAME ) ) . '</td></tr>';
+			echo '<tr><td><strong>' . esc_html__( '虛擬帳號', 'wpbr-91app-paypages' ) . '</strong></td><td>' . esc_html( $order->get_meta( OrderMeta::ATM_VIRTUAL_ACCOUNT ) ) . '</td></tr>';
+			echo '<tr><td><strong>' . esc_html__( '繳費期限', 'wpbr-91app-paypages' ) . '</strong></td><td>' . esc_html( $order->get_meta( OrderMeta::ATM_EXPIRE_DATE ) ) . '</td></tr>';
 		}
 
 		// CVS specific fields.
 		if ( 'CVS' === $pay_type ) {
-			echo '<tr><td><strong>' . esc_html__( '繳費超商', 'wpbr-91app-pay-pages' ) . '</strong></td><td>7-ELEVEN</td></tr>';
-			echo '<tr><td><strong>' . esc_html__( '繳費代碼', 'wpbr-91app-pay-pages' ) . '</strong></td><td>' . esc_html( $order->get_meta( OrderMeta::CVS_PAYMENT_CODE ) ) . '</td></tr>';
-			echo '<tr><td><strong>' . esc_html__( '繳費期限', 'wpbr-91app-pay-pages' ) . '</strong></td><td>' . esc_html( $order->get_meta( OrderMeta::CVS_EXPIRE_DATE ) ) . '</td></tr>';
+			echo '<tr><td><strong>' . esc_html__( '繳費超商', 'wpbr-91app-paypages' ) . '</strong></td><td>7-ELEVEN</td></tr>';
+			echo '<tr><td><strong>' . esc_html__( '繳費代碼', 'wpbr-91app-paypages' ) . '</strong></td><td>' . esc_html( $order->get_meta( OrderMeta::CVS_PAYMENT_CODE ) ) . '</td></tr>';
+			echo '<tr><td><strong>' . esc_html__( '繳費期限', 'wpbr-91app-paypages' ) . '</strong></td><td>' . esc_html( $order->get_meta( OrderMeta::CVS_EXPIRE_DATE ) ) . '</td></tr>';
 		}
 
 		echo '</table>';

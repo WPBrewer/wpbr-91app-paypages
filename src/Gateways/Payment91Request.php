@@ -2,14 +2,14 @@
 /**
  * Payment91 Request class file
  *
- * @package wpbr-91app-pay-pages
+ * @package wpbr-91app-paypages
  */
 
-namespace WPBrewer\Payment91\Gateways;
+namespace WPBrewer\Payment91\PayPages\Gateways;
 
-use WPBrewer\Payment91\Api\Payment91Api;
-use WPBrewer\Payment91\Plugin;
-use WPBrewer\Payment91\Utils\OrderMeta;
+use WPBrewer\Payment91\PayPages\Api\Payment91Api;
+use WPBrewer\Payment91\PayPages\Plugin;
+use WPBrewer\Payment91\PayPages\Utils\OrderMeta;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -54,7 +54,7 @@ class Payment91Request {
 			$order = wc_get_order( $order_id );
 
 			if ( ! $order ) {
-				throw new \Exception( __( '找不到訂單', 'wpbr-91app-pay-pages' ) );
+				throw new \Exception( __( '找不到訂單', 'wpbr-91app-paypages' ) );
 			}
 
 			$payload = $this->build_payment_payload( $order );
@@ -64,7 +64,7 @@ class Payment91Request {
 			$pay_page_url = $this->api->create_transaction( $payload );
 
 			if ( ! $pay_page_url ) {
-				throw new \Exception( __( '無法取得 91APP Payments 付款連結', 'wpbr-91app-pay-pages' ) );
+				throw new \Exception( __( '無法取得 91APP Payments 付款連結', 'wpbr-91app-paypages' ) );
 			}
 
 			// Save the pay page URL to order meta for later use.
@@ -74,7 +74,7 @@ class Payment91Request {
 			// Update order status to pending.
 			$settings       = $this->gateway->get_gateway_settings();
 			$pending_status = $settings['order_status_pending'];
-			$order->update_status( $pending_status, __( '等待 91APP Payments 付款中...', 'wpbr-91app-pay-pages' ) );
+			$order->update_status( $pending_status, __( '等待 91APP Payments 付款中...', 'wpbr-91app-paypages' ) );
 
 			return array(
 				'result'   => 'success',
@@ -87,7 +87,7 @@ class Payment91Request {
 			wc_add_notice(
 				sprintf(
 					/* translators: %s: error message */
-					__( '[91APP Payments] 付款請求失敗: %s', 'wpbr-91app-pay-pages' ),
+					__( '[91APP Payments] 付款請求失敗: %s', 'wpbr-91app-paypages' ),
 					$e->getMessage()
 				),
 				'error'
@@ -165,7 +165,7 @@ class Payment91Request {
 				'refund_error',
 				sprintf(
 					/* translators: %d: order ID */
-					__( '找不到訂單 #%d', 'wpbr-91app-pay-pages' ),
+					__( '找不到訂單 #%d', 'wpbr-91app-paypages' ),
 					$order_id
 				)
 			);
@@ -176,7 +176,7 @@ class Payment91Request {
 		if ( empty( $trade_id ) ) {
 			return new \WP_Error(
 				'refund_error',
-				__( '找不到 91APP Payments 交易編號，無法執行退款', 'wpbr-91app-pay-pages' )
+				__( '找不到 91APP Payments 交易編號，無法執行退款', 'wpbr-91app-paypages' )
 			);
 		}
 
@@ -189,7 +189,7 @@ class Payment91Request {
 				$order->add_order_note(
 					sprintf(
 						/* translators: %s: error message */
-						__( '91APP Payments 退款失敗: %s', 'wpbr-91app-pay-pages' ),
+						__( '91APP Payments 退款失敗: %s', 'wpbr-91app-paypages' ),
 						$response->get_error_message()
 					)
 				);
@@ -203,18 +203,18 @@ class Payment91Request {
 				$order->add_order_note(
 					sprintf(
 						/* translators: 1: refund amount, 2: refund ID */
-						__( '91APP Payments 退款成功。退款金額: %1$s, 退款編號: %2$s', 'wpbr-91app-pay-pages' ),
+						__( '91APP Payments 退款成功。退款金額: %1$s, 退款編號: %2$s', 'wpbr-91app-paypages' ),
 						wc_price( $amount ),
 						$refund_id
 					)
 				);
 				return true;
 			} else {
-				$error_message = isset( $response['message'] ) ? $response['message'] : __( '未知錯誤', 'wpbr-91app-pay-pages' );
+				$error_message = isset( $response['message'] ) ? $response['message'] : __( '未知錯誤', 'wpbr-91app-paypages' );
 				$order->add_order_note(
 					sprintf(
 						/* translators: %s: error message */
-						__( '91APP Payments 退款失敗: %s', 'wpbr-91app-pay-pages' ),
+						__( '91APP Payments 退款失敗: %s', 'wpbr-91app-paypages' ),
 						$error_message
 					)
 				);
@@ -226,7 +226,7 @@ class Payment91Request {
 			$order->add_order_note(
 				sprintf(
 					/* translators: %s: error message */
-					__( '91APP Payments 退款發生錯誤: %s', 'wpbr-91app-pay-pages' ),
+					__( '91APP Payments 退款發生錯誤: %s', 'wpbr-91app-paypages' ),
 					$e->getMessage()
 				)
 			);

@@ -2,19 +2,19 @@
 /**
  * Plugin main class file
  *
- * @package wpbr-91app-pay-pages
+ * @package wpbr-91app-paypages
  */
 
-namespace WPBrewer\Payment91;
+namespace WPBrewer\Payment91\PayPages;
 
-use WPBrewer\Payment91\Admin\OrderMetaBoxes;
-use WPBrewer\Payment91\Gateways\Payment91Response;
-use WPBrewer\Payment91\Gateways\CreditCard;
-use WPBrewer\Payment91\Gateways\ApplePay;
-use WPBrewer\Payment91\Gateways\Atm;
-use WPBrewer\Payment91\Gateways\Cvs;
-use WPBrewer\Payment91\Settings\SettingsTab;
-use WPBrewer\Payment91\Utils\OrderMeta;
+use WPBrewer\Payment91\PayPages\Admin\OrderMetaBoxes;
+use WPBrewer\Payment91\PayPages\Gateways\Payment91Response;
+use WPBrewer\Payment91\PayPages\Gateways\CreditCard;
+use WPBrewer\Payment91\PayPages\Gateways\ApplePay;
+use WPBrewer\Payment91\PayPages\Gateways\Atm;
+use WPBrewer\Payment91\PayPages\Gateways\Cvs;
+use WPBrewer\Payment91\PayPages\Settings\SettingsTab;
+use WPBrewer\Payment91\PayPages\Utils\OrderMeta;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -102,7 +102,7 @@ class Plugin {
 	 * @return void
 	 */
 	public function load_textdomain() {
-		load_plugin_textdomain( 'wpbr-91app-pay-pages', false, dirname( PAYMENT91_BASENAME ) . '/languages' );
+		load_plugin_textdomain( 'wpbr-91app-paypages', false, dirname( PAYMENT91_BASENAME ) . '/languages' );
 	}
 
 	/**
@@ -131,7 +131,7 @@ class Plugin {
 	 */
 	public function add_action_links( $links ) {
 		$setting_links = array(
-			'<a href="' . admin_url( 'admin.php?page=wc-settings&tab=payment_91app&section=payment' ) . '">' . esc_html__( '設定', 'wpbr-91app-pay-pages' ) . '</a>',
+			'<a href="' . admin_url( 'admin.php?page=wc-settings&tab=payment_91app&section=payment' ) . '">' . esc_html__( '設定', 'wpbr-91app-paypages' ) . '</a>',
 		);
 		return array_merge( $links, $setting_links );
 	}
@@ -172,7 +172,7 @@ class Plugin {
 			if ( empty( self::$log ) ) {
 				self::$log = new \WC_Logger();
 			}
-			self::$log->log( $level, $message, array( 'source' => 'wpbr-91app-pay-pages' ) );
+			self::$log->log( $level, $message, array( 'source' => 'wpbr-91app-paypages' ) );
 		}
 	}
 

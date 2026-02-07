@@ -2,10 +2,10 @@
 /**
  * CVS Gateway class file
  *
- * @package wpbr-91app-pay-pages
+ * @package wpbr-91app-paypages
  */
 
-namespace WPBrewer\Payment91\Gateways;
+namespace WPBrewer\Payment91\PayPages\Gateways;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -32,9 +32,9 @@ class Cvs extends GatewayBase {
 		$this->id                 = self::GATEWAY_ID;
 		$this->icon               = '';
 		$this->has_fields         = false;
-		$this->order_button_text  = __( '前往超商代碼付款', 'wpbr-91app-pay-pages' );
-		$this->method_title       = __( '91APP 超商代碼', 'wpbr-91app-pay-pages' );
-		$this->method_description = __( '透過 91APP Payments 使用超商代碼付款', 'wpbr-91app-pay-pages' );
+		$this->order_button_text  = __( '前往超商代碼付款', 'wpbr-91app-paypages' );
+		$this->method_title       = __( '91APP 超商代碼', 'wpbr-91app-paypages' );
+		$this->method_description = __( '透過 91APP Payments 使用超商代碼付款', 'wpbr-91app-paypages' );
 
 		// CVS minimum amount is 30 TWD.
 		$this->min_amount = 30;

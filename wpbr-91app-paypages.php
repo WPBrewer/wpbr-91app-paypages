@@ -2,18 +2,18 @@
 /**
  * 91APP Pay Pages Payment Gateway for WooCommerce
  *
- * @package           wpbr-91app-pay-pages
+ * @package           wpbr-91app-paypages
  *
  * @wordpress-plugin
  * Plugin Name:       91APP Pay Pages for WooCommerce
  * Description:       91APP Pay Pages Payment Gateway for WooCommerce - 提供信用卡付款功能
  * Version:           1.0.0
- * Plugin URI:        https://wpbrewer.com/wpbr-91app-pay-pages
+ * Plugin URI:        https://wpbrewer.com/wpbr-91app-paypages
  * Author:            WPBrewer
  * Author URI:        https://wpbrewer.com
  * License:           GPL-2.0+
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
- * Text Domain:       wpbr-91app-pay-pages
+ * Text Domain:       wpbr-91app-paypages
  * Domain Path:       /languages
  * Requires at least: 5.8
  * Requires PHP:      7.4
@@ -55,7 +55,7 @@ add_action(
  */
 function payment91_needs_woocommerce() {
 	echo '<div id="message" class="error">';
-	echo '  <p>' . esc_html__( '91APP Pay Pages 需要 WooCommerce，請先安裝並啟用 WooCommerce！', 'wpbr-91app-pay-pages' ) . '</p>';
+	echo '  <p>' . esc_html__( '91APP Pay Pages 需要 WooCommerce，請先安裝並啟用 WooCommerce！', 'wpbr-91app-paypages' ) . '</p>';
 	echo '</div>';
 }
 
@@ -68,7 +68,7 @@ function run_payment91() {
 
 	if ( ! in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ), true ) ) {
 		require_once ABSPATH . 'wp-admin/includes/plugin.php';
-		if ( is_plugin_active( 'wpbr-91app-pay-pages/wpbr-91app-pay-pages.php' ) ) {
+		if ( is_plugin_active( 'wpbr-91app-paypages/wpbr-91app-paypages.php' ) ) {
 			deactivate_plugins( plugin_basename( __FILE__ ) );
 			add_action( 'admin_notices', 'payment91_needs_woocommerce' );
 			return;
@@ -76,6 +76,6 @@ function run_payment91() {
 	}
 
 	// Initialize the plugin using the autoloaded class.
-	\WPBrewer\Payment91\Plugin::init();
+	\WPBrewer\Payment91\PayPages\Plugin::init();
 }
 add_action( 'plugins_loaded', 'run_payment91' );

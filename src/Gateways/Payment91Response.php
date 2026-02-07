@@ -2,14 +2,14 @@
 /**
  * Payment91 Response class file
  *
- * @package wpbr-91app-pay-pages
+ * @package wpbr-91app-paypages
  */
 
-namespace WPBrewer\Payment91\Gateways;
+namespace WPBrewer\Payment91\PayPages\Gateways;
 
-use WPBrewer\Payment91\Api\Payment91Api;
-use WPBrewer\Payment91\Plugin;
-use WPBrewer\Payment91\Utils\OrderMeta;
+use WPBrewer\Payment91\PayPages\Api\Payment91Api;
+use WPBrewer\Payment91\PayPages\Plugin;
+use WPBrewer\Payment91\PayPages\Utils\OrderMeta;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -160,17 +160,17 @@ class Payment91Response {
 
 		if ( 'ATM' === $pay_type && $payment_data ) {
 			$note  = "<strong>91APP Payment Return - ATM 付款資訊</strong><br>";
-			$note .= sprintf( __( '商店訂單編號：%s', 'wpbr-91app-pay-pages' ), $merchant_order_id_value ) . "<br>";
-			$note .= sprintf( __( '銀行代碼：%s', 'wpbr-91app-pay-pages' ), $payment_data['bankCode'] ?? '' ) . "<br>";
-			$note .= sprintf( __( '銀行名稱：%s', 'wpbr-91app-pay-pages' ), $payment_data['bankName'] ?? '' ) . "<br>";
-			$note .= sprintf( __( '虛擬帳號：%s', 'wpbr-91app-pay-pages' ), $payment_data['payCode'] ?? '' ) . "<br>";
-			$note .= sprintf( __( '繳費期限：%s', 'wpbr-91app-pay-pages' ), $expiry_date ) . "<br>";
+			$note .= sprintf( __( '商店訂單編號：%s', 'wpbr-91app-paypages' ), $merchant_order_id_value ) . "<br>";
+			$note .= sprintf( __( '銀行代碼：%s', 'wpbr-91app-paypages' ), $payment_data['bankCode'] ?? '' ) . "<br>";
+			$note .= sprintf( __( '銀行名稱：%s', 'wpbr-91app-paypages' ), $payment_data['bankName'] ?? '' ) . "<br>";
+			$note .= sprintf( __( '虛擬帳號：%s', 'wpbr-91app-paypages' ), $payment_data['payCode'] ?? '' ) . "<br>";
+			$note .= sprintf( __( '繳費期限：%s', 'wpbr-91app-paypages' ), $expiry_date ) . "<br>";
 			$order->add_order_note( $note );
 		} elseif ( 'CVS' === $pay_type && $payment_data ) {
 			$note  = "<strong>91APP Payment Return - 超商代碼付款資訊</strong><br>";
-			$note .= sprintf( __( '商店訂單編號：%s', 'wpbr-91app-pay-pages' ), $merchant_order_id_value ) . "<br>";
-			$note .= sprintf( __( '繳費代碼：%s', 'wpbr-91app-pay-pages' ), $payment_data['payCode'] ?? '' ) . "<br>";
-			$note .= sprintf( __( '繳費期限：%s', 'wpbr-91app-pay-pages' ), $expiry_date ) . "<br>";
+			$note .= sprintf( __( '商店訂單編號：%s', 'wpbr-91app-paypages' ), $merchant_order_id_value ) . "<br>";
+			$note .= sprintf( __( '繳費代碼：%s', 'wpbr-91app-paypages' ), $payment_data['payCode'] ?? '' ) . "<br>";
+			$note .= sprintf( __( '繳費期限：%s', 'wpbr-91app-paypages' ), $expiry_date ) . "<br>";
 			$order->add_order_note( $note );
 		}
 	}
@@ -238,7 +238,7 @@ class Payment91Response {
 
 			$order->update_status(
 				$gateway_settings['order_status_failed'] ?? 'failed',
-				__( '交易異常: 結帳金額與訂單金額不一致', 'wpbr-91app-pay-pages' )
+				__( '交易異常: 結帳金額與訂單金額不一致', 'wpbr-91app-paypages' )
 			);
 			status_header( 200 );
 			exit;
@@ -258,7 +258,7 @@ class Payment91Response {
 			$this->process_cancelled_payment( $order, $query_result, $gateway_settings );
 		} else {
 			// Unknown status - mark as on-hold.
-			$order->update_status( 'on-hold', __( '交易狀態異常，請聯繫 91APP 確認', 'wpbr-91app-pay-pages' ) );
+			$order->update_status( 'on-hold', __( '交易狀態異常，請聯繫 91APP 確認', 'wpbr-91app-paypages' ) );
 		}
 
 		status_header( 200 );
@@ -328,7 +328,7 @@ class Payment91Response {
 	private function process_cancelled_payment( $order, $query_result, $settings ) {
 		Plugin::log( 'Processing cancelled payment for order: ' . $order->get_id() );
 
-		$order->update_status( 'cancelled', __( '付款已取消', 'wpbr-91app-pay-pages' ) );
+		$order->update_status( 'cancelled', __( '付款已取消', 'wpbr-91app-paypages' ) );
 
 		// Add order note.
 		$order->add_order_note( $this->create_transaction_note( $query_result, false ) );
@@ -418,16 +418,16 @@ class Payment91Response {
 		}
 
 		$note = "<strong>91APP Payments Notify</strong><br>";
-		$note .= sprintf( __( '商店訂單編號：%s', 'wpbr-91app-pay-pages' ), $query_result['merchantOrderId'] ?? '' ) . "<br>";
-		$note .= sprintf( __( '交易狀態：%s', 'wpbr-91app-pay-pages' ), $status_desc ) . "<br>";
-		$note .= sprintf( __( '交易編號：%s', 'wpbr-91app-pay-pages' ), $trade_id ) . "<br>";
+		$note .= sprintf( __( '商店訂單編號：%s', 'wpbr-91app-paypages' ), $query_result['merchantOrderId'] ?? '' ) . "<br>";
+		$note .= sprintf( __( '交易狀態：%s', 'wpbr-91app-paypages' ), $status_desc ) . "<br>";
+		$note .= sprintf( __( '交易編號：%s', 'wpbr-91app-paypages' ), $trade_id ) . "<br>";
 
 		if ( $is_success ) {
-			$note .= sprintf( __( '交易時間：%s', 'wpbr-91app-pay-pages' ), $transaction_time ) . "<br>";
-			$note .= sprintf( __( '交易金額：%s', 'wpbr-91app-pay-pages' ), $query_result['merchantOrderAmount'] ?? '' ) . "<br>";
+			$note .= sprintf( __( '交易時間：%s', 'wpbr-91app-paypages' ), $transaction_time ) . "<br>";
+			$note .= sprintf( __( '交易金額：%s', 'wpbr-91app-paypages' ), $query_result['merchantOrderAmount'] ?? '' ) . "<br>";
 
 			$pay_type = $query_result['payType'] ?? '';
-			$note .= sprintf( __( '支付方式：%s', 'wpbr-91app-pay-pages' ), Payment91Api::get_pay_type_description( $pay_type ) ) . "<br>";
+			$note .= sprintf( __( '支付方式：%s', 'wpbr-91app-paypages' ), Payment91Api::get_pay_type_description( $pay_type ) ) . "<br>";
 
 			// Extract payment details data from paymentDetails[0].data.
 			$payment_data = null;
@@ -442,44 +442,44 @@ class Payment91Response {
 			// ATM info.
 			if ( 'ATM' === $pay_type && $payment_data ) {
 				if ( ! empty( $payment_data['bankCode'] ) ) {
-					$note .= sprintf( __( '銀行代碼：%s', 'wpbr-91app-pay-pages' ), $payment_data['bankCode'] ) . "<br>";
+					$note .= sprintf( __( '銀行代碼：%s', 'wpbr-91app-paypages' ), $payment_data['bankCode'] ) . "<br>";
 				}
 				if ( ! empty( $payment_data['bankName'] ) ) {
-					$note .= sprintf( __( '銀行名稱：%s', 'wpbr-91app-pay-pages' ), $payment_data['bankName'] ) . "<br>";
+					$note .= sprintf( __( '銀行名稱：%s', 'wpbr-91app-paypages' ), $payment_data['bankName'] ) . "<br>";
 				}
 				if ( ! empty( $payment_data['payCode'] ) ) {
-					$note .= sprintf( __( '虛擬帳號：%s', 'wpbr-91app-pay-pages' ), $payment_data['payCode'] ) . "<br>";
+					$note .= sprintf( __( '虛擬帳號：%s', 'wpbr-91app-paypages' ), $payment_data['payCode'] ) . "<br>";
 				}
 				if ( ! empty( $expiry_date ) ) {
-					$note .= sprintf( __( '繳費期限：%s', 'wpbr-91app-pay-pages' ), $expiry_date ) . "<br>";
+					$note .= sprintf( __( '繳費期限：%s', 'wpbr-91app-paypages' ), $expiry_date ) . "<br>";
 				}
 			}
 
 			// CVS info.
 			if ( 'CVS' === $pay_type && $payment_data ) {
 				if ( ! empty( $payment_data['payCode'] ) ) {
-					$note .= sprintf( __( '繳費代碼：%s', 'wpbr-91app-pay-pages' ), $payment_data['payCode'] ) . "<br>";
+					$note .= sprintf( __( '繳費代碼：%s', 'wpbr-91app-paypages' ), $payment_data['payCode'] ) . "<br>";
 				}
 				if ( ! empty( $expiry_date ) ) {
-					$note .= sprintf( __( '繳費期限：%s', 'wpbr-91app-pay-pages' ), $expiry_date ) . "<br>";
+					$note .= sprintf( __( '繳費期限：%s', 'wpbr-91app-paypages' ), $expiry_date ) . "<br>";
 				}
 			}
 
 			// Instalment info (only for credit card).
 			if ( 'CreditCard' === $pay_type ) {
 				$is_instalment = $query_result['isInstalment'] ?? false;
-				$note .= sprintf( __( '是否分期：%s', 'wpbr-91app-pay-pages' ), $is_instalment ? __( '是', 'wpbr-91app-pay-pages' ) : __( '否', 'wpbr-91app-pay-pages' ) ) . "<br>";
+				$note .= sprintf( __( '是否分期：%s', 'wpbr-91app-paypages' ), $is_instalment ? __( '是', 'wpbr-91app-paypages' ) : __( '否', 'wpbr-91app-paypages' ) ) . "<br>";
 
 				if ( $is_instalment && isset( $query_result['instalmentInfo'] ) ) {
 					$instalment_info = $query_result['instalmentInfo'];
 					if ( ! empty( $instalment_info['numberOfInstalments'] ) ) {
-						$note .= sprintf( __( '分期期數：%s期', 'wpbr-91app-pay-pages' ), $instalment_info['numberOfInstalments'] ) . "<br>";
+						$note .= sprintf( __( '分期期數：%s期', 'wpbr-91app-paypages' ), $instalment_info['numberOfInstalments'] ) . "<br>";
 					}
 					if ( ! empty( $instalment_info['firstPayment'] ) ) {
-						$note .= sprintf( __( '分期首期付款金額：%s', 'wpbr-91app-pay-pages' ), $instalment_info['firstPayment'] ) . "<br>";
+						$note .= sprintf( __( '分期首期付款金額：%s', 'wpbr-91app-paypages' ), $instalment_info['firstPayment'] ) . "<br>";
 					}
 					if ( ! empty( $instalment_info['eachPayment'] ) ) {
-						$note .= sprintf( __( '分期每期付款金額：%s', 'wpbr-91app-pay-pages' ), $instalment_info['eachPayment'] ) . "<br>";
+						$note .= sprintf( __( '分期每期付款金額：%s', 'wpbr-91app-paypages' ), $instalment_info['eachPayment'] ) . "<br>";
 					}
 				}
 			}

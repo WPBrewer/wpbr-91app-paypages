@@ -2,10 +2,10 @@
 /**
  * Order Meta Keys utility class
  *
- * @package wpbr-91app-pay-pages
+ * @package wpbr-91app-paypages
  */
 
-namespace WPBrewer\Payment91\Utils;
+namespace WPBrewer\Payment91\PayPages\Utils;
 
 defined( 'ABSPATH' ) || exit;
 
