@@ -287,6 +287,25 @@ abstract class GatewayBase extends \WC_Payment_Gateway {
 			echo '<tr><th>' . esc_html__( '繳費期限', 'wpbr-91app-paypages' ) . '</th><td>' . esc_html( $order->get_meta( OrderMeta::CVS_EXPIRE_DATE ) ) . '</td></tr>';
 		}
 
+		// Instalment info (CreditCard pay type).
+		if ( 'CreditCard' === $pay_type ) {
+			$is_instalment = $order->get_meta( OrderMeta::IS_INSTALMENT );
+			if ( 'yes' === $is_instalment ) {
+				$instalment_info = $order->get_meta( OrderMeta::INSTALMENT_INFO );
+				if ( is_array( $instalment_info ) ) {
+					if ( ! empty( $instalment_info['numberOfInstalments'] ) ) {
+						echo '<tr><th>' . esc_html__( '分期期數', 'wpbr-91app-paypages' ) . '</th><td>' . esc_html( $instalment_info['numberOfInstalments'] . '期' ) . '</td></tr>';
+					}
+					if ( ! empty( $instalment_info['firstPayment'] ) ) {
+						echo '<tr><th>' . esc_html__( '首期金額', 'wpbr-91app-paypages' ) . '</th><td>' . esc_html( $instalment_info['firstPayment'] ) . '</td></tr>';
+					}
+					if ( ! empty( $instalment_info['eachPayment'] ) ) {
+						echo '<tr><th>' . esc_html__( '每期金額', 'wpbr-91app-paypages' ) . '</th><td>' . esc_html( $instalment_info['eachPayment'] ) . '</td></tr>';
+					}
+				}
+			}
+		}
+
 		echo '</tbody></table>';
 
 		// Inline toggle script (only when paid).

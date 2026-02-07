@@ -13,6 +13,7 @@ use WPBrewer\Payment91\PayPages\Gateways\CreditCard;
 use WPBrewer\Payment91\PayPages\Gateways\ApplePay;
 use WPBrewer\Payment91\PayPages\Gateways\Atm;
 use WPBrewer\Payment91\PayPages\Gateways\Cvs;
+use WPBrewer\Payment91\PayPages\Gateways\Installment;
 use WPBrewer\Payment91\PayPages\Settings\SettingsTab;
 use WPBrewer\Payment91\PayPages\Utils\OrderMeta;
 
@@ -84,6 +85,7 @@ class Plugin {
 			ApplePay::GATEWAY_ID   => ApplePay::class,
 			Atm::GATEWAY_ID        => Atm::class,
 			Cvs::GATEWAY_ID        => Cvs::class,
+			Installment::GATEWAY_ID => Installment::class,
 		);
 
 		add_action( 'after_setup_theme', array( self::get_instance(), 'load_textdomain' ), 10 );

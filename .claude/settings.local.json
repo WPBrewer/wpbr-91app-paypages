@@ -4,7 +4,8 @@
       "Bash(composer dump-autoload:*)",
       "Bash(for:*)",
       "Bash(do php -l \"$file\")",
-      "Bash(done)"
+      "Bash(done)",
+      "WebFetch(domain:developer.91app.com)"
     ]
   }
 }
