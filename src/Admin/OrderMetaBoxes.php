@@ -138,6 +138,14 @@ class OrderMetaBoxes {
 		// Trade ID.
 		echo '<tr><td><strong>' . esc_html__( '交易編號', 'wpbr-91app-paypages' ) . '</strong></td><td>' . esc_html( $trade_id ) . '</td></tr>';
 
+		// Pay Page URL.
+		$pay_page_url = $order->get_meta( OrderMeta::PAY_PAGE_URL );
+		if ( ! empty( $pay_page_url ) ) {
+			echo '<tr><td><strong>' . esc_html__( '付款連結', 'wpbr-91app-paypages' ) . '</strong></td><td><a href="' . esc_url( $pay_page_url ) . '" target="_blank">' . esc_html__( '檢視', 'wpbr-91app-paypages' ) . '</a></td></tr>';
+		} else {
+			echo '<tr><td><strong>' . esc_html__( '付款連結', 'wpbr-91app-paypages' ) . '</strong></td><td>N/A</td></tr>';
+		}
+
 		// Pay Type.
 		echo '<tr><td><strong>' . esc_html__( '支付方式', 'wpbr-91app-paypages' ) . '</strong></td><td>' . esc_html( $pay_type ? Payment91Api::get_pay_type_description( $pay_type ) : '' ) . '</td></tr>';
 
