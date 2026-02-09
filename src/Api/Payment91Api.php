@@ -173,22 +173,17 @@ class Payment91Api {
 
 	/**
 	 * Refund transaction.
-	 * Note: This method is prepared for future implementation when refund API is confirmed.
 	 *
-	 * @param string $trade_id     91APP trade ID.
-	 * @param int    $amount       Refund amount.
-	 * @param string $reason       Refund reason.
+	 * @param string $trade_id 91APP trade ID.
+	 * @param int    $amount   Refund amount.
 	 * @return array|WP_Error Response array or WP_Error on failure.
 	 */
-	public function refund_transaction( $trade_id, $amount, $reason = '' ) {
-		Plugin::log( sprintf( 'RefundTransaction - TradeId: %s, Amount: %d, Reason: %s', $trade_id, $amount, $reason ) );
+	public function refund_transaction( $trade_id, $amount ) {
+		Plugin::log( sprintf( 'RefundTransaction - TradeId: %s, Amount: %d', $trade_id, $amount ) );
 
-		// Note: Refund API endpoint needs to be confirmed with 91APP.
-		// Estimated endpoint: POST /v2/trades/{tradeId}/refund
-		$path    = '/v2/trades/' . $trade_id . '/refund';
+		$path    = '/v2/trades/' . urlencode( $trade_id ) . '/refund';
 		$payload = array(
-			'amount' => $amount,
-			'reason' => $reason,
+			'amount' => (int) $amount,
 		);
 
 		$encode_string = wp_json_encode( $payload );
@@ -282,13 +277,20 @@ class Payment91Api {
 			2 => __( '付款失敗', 'wpbr-91app-paypages' ),
 			3 => __( '付款取消', 'wpbr-91app-paypages' ),
 			4 => __( '付款成功', 'wpbr-91app-paypages' ),
+			5 => __( '請款成功', 'wpbr-91app-paypages' ),
+			6 => __( '部分退款成功', 'wpbr-91app-paypages' ),
+			7 => __( '全部退款成功', 'wpbr-91app-paypages' ),
 		);
 
-		if ( (int) $status >= 4 ) {
-			return $statuses[4];
+		if ( isset( $statuses[ (int) $status ] ) ) {
+			return $statuses[ (int) $status ];
 		}
 
-		return isset( $statuses[ $status ] ) ? $statuses[ $status ] : __( '未知狀態', 'wpbr-91app-paypages' );
+		return sprintf(
+			/* translators: %d: status code */
+			__( '未知狀態: %d', 'wpbr-91app-paypages' ),
+			(int) $status
+		);
 	}
 
 	/**

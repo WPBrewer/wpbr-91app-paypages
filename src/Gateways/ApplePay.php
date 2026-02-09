@@ -29,6 +29,9 @@ class ApplePay extends GatewayBase {
 	 * Constructor.
 	 */
 	public function __construct() {
+
+		parent::__construct();
+		
 		$this->id                 = self::GATEWAY_ID;
 		$this->icon               = '';
 		$this->has_fields         = false;
@@ -36,7 +39,7 @@ class ApplePay extends GatewayBase {
 		$this->method_title       = __( '91APP Apple Pay', 'wpbr-91app-paypages' );
 		$this->method_description = __( '透過 91APP Payments 使用 Apple Pay 付款', 'wpbr-91app-paypages' );
 
-		parent::__construct();
+
 	}
 
 	/**

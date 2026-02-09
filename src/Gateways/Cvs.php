@@ -29,6 +29,9 @@ class Cvs extends GatewayBase {
 	 * Constructor.
 	 */
 	public function __construct() {
+
+		parent::__construct();
+
 		$this->id                 = self::GATEWAY_ID;
 		$this->icon               = '';
 		$this->has_fields         = false;
@@ -38,11 +41,9 @@ class Cvs extends GatewayBase {
 
 		// CVS minimum amount is 30 TWD.
 		$this->min_amount = 30;
-
+		
 		// CVS doesn't support refunds.
 		$this->supports = array( 'products' );
-
-		parent::__construct();
 	}
 
 	/**

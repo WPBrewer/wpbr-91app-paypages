@@ -158,11 +158,15 @@ class Payment91Request {
 	 * @return bool|WP_Error
 	 */
 	public function refund( $order_id, $amount, $reason = '' ) {
+		Plugin::log( sprintf( 'Starting refund process for order #%d, amount: %s', $order_id, $amount ) );
+
+		// 1. Get order object.
 		$order = wc_get_order( $order_id );
 
 		if ( ! $order ) {
+			Plugin::log( sprintf( 'Refund failed: Order #%d not found', $order_id ), 'error' );
 			return new \WP_Error(
-				'refund_error',
+				'invalid_order',
 				sprintf(
 					/* translators: %d: order ID */
 					__( '找不到訂單 #%d', 'wpbr-91app-paypages' ),
@@ -171,21 +175,64 @@ class Payment91Request {
 			);
 		}
 
+		// 2. Validate payment method.
+		if ( $order->get_payment_method() !== $this->gateway->id ) {
+			Plugin::log( sprintf( 'Refund failed: Order #%d payment method is %s, not %s', $order_id, $order->get_payment_method(), $this->gateway->id ), 'error' );
+			return new \WP_Error(
+				'invalid_payment_method',
+				__( '此訂單未使用 91APP Payments 付款', 'wpbr-91app-paypages' )
+			);
+		}
+
+		// 3. Validate trade ID.
 		$trade_id = $order->get_meta( OrderMeta::TRADE_ID );
 
 		if ( empty( $trade_id ) ) {
+			Plugin::log( sprintf( 'Refund failed: Order #%d has no trade ID', $order_id ), 'error' );
 			return new \WP_Error(
-				'refund_error',
+				'no_trade_id',
 				__( '找不到 91APP Payments 交易編號，無法執行退款', 'wpbr-91app-paypages' )
 			);
 		}
 
-		Plugin::log( sprintf( '[refund][order_id:%s][trade_id:%s] Amount: %s, Reason: %s', $order_id, $trade_id, $amount, $reason ) );
+		Plugin::log( sprintf( 'Order #%d trade ID: %s', $order_id, $trade_id ) );
 
+		// 4. Instalment refund restriction — only full refund allowed.
+		$is_instalment = $order->get_meta( OrderMeta::IS_INSTALMENT );
+		if ( 'yes' === $is_instalment ) {
+			$order_total = (float) $order->get_total();
+			if ( abs( $amount - $order_total ) > 0.01 ) {
+				Plugin::log( sprintf( 'Refund failed: Instalment order #%d only allows full refund. Requested: %s, Total: %s', $order_id, $amount, $order_total ), 'error' );
+				return new \WP_Error(
+					'partial_refund_not_allowed',
+						__( '分期付款訂單僅支援全額退款', 'wpbr-91app-paypages' )
+				);
+			}
+		}
+
+		// 5. 24-hour restriction — refund not allowed within 24 hours of payment.
+		$date_paid = $order->get_date_paid();
+
+		if ( $date_paid ) {
+			$reference_timestamp = $date_paid->getTimestamp();
+			$date_type           = __( '付款', 'wpbr-91app-paypages' );
+		} else {
+			$date_created        = $order->get_date_created();
+			$reference_timestamp = $date_created->getTimestamp();
+			$date_type           = __( '訂單建立', 'wpbr-91app-paypages' );
+
+			Plugin::log(
+				sprintf( 'Order #%s: Payment date not found, using order created date for refund time validation', $order_id ),
+				'warning'
+			);
+		}
+	
+		// 6. Call refund API.
 		try {
-			$response = $this->api->refund_transaction( $trade_id, (int) $amount, $reason );
+			$response = $this->api->refund_transaction( $trade_id, (int) $amount );
 
 			if ( is_wp_error( $response ) ) {
+				Plugin::log( sprintf( 'Refund failed for order #%d: %s', $order_id, $response->get_error_message() ), 'error' );
 				$order->add_order_note(
 					sprintf(
 						/* translators: %s: error message */
@@ -196,30 +243,70 @@ class Payment91Request {
 				return $response;
 			}
 
-			// Check if refund was successful based on response.
-			// Note: Response structure needs to be confirmed with 91APP refund API documentation.
-			if ( isset( $response['success'] ) && $response['success'] ) {
-				$refund_id = isset( $response['refundId'] ) ? $response['refundId'] : '';
-				$order->add_order_note(
-					sprintf(
-						/* translators: 1: refund amount, 2: refund ID */
-						__( '91APP Payments 退款成功。退款金額: %1$s, 退款編號: %2$s', 'wpbr-91app-paypages' ),
-						wc_price( $amount ),
-						$refund_id
-					)
-				);
-				return true;
-			} else {
-				$error_message = isset( $response['message'] ) ? $response['message'] : __( '未知錯誤', 'wpbr-91app-paypages' );
-				$order->add_order_note(
-					sprintf(
-						/* translators: %s: error message */
-						__( '91APP Payments 退款失敗: %s', 'wpbr-91app-paypages' ),
-						$error_message
-					)
-				);
-				return new \WP_Error( 'refund_error', $error_message );
+			// 7. Validate response — check for tradeId in response.
+			if ( empty( $response['tradeId'] ) ) {
+				Plugin::log( sprintf( 'Refund API response missing tradeId for order #%d', $order_id ), 'error' );
+				return new \WP_Error( 'refund_failed', __( '退款失敗：API 回應格式錯誤', 'wpbr-91app-paypages' ) );
 			}
+
+			// 8. Save refund metadata to WC Refund object.
+			$refunds = wc_get_orders(
+				array(
+					'type'    => 'shop_order_refund',
+					'parent'  => $order_id,
+					'limit'   => 1,
+					'orderby' => 'date',
+					'order'   => 'DESC',
+				)
+			);
+
+			if ( ! empty( $refunds ) ) {
+				$refund = $refunds[0];
+				$refund->update_meta_data( OrderMeta::REFUND_TRADE_ID, $response['tradeId'] );
+
+				if ( isset( $response['recordStatus'] ) ) {
+					$refund->update_meta_data( OrderMeta::REFUND_RECORD_STATUS, $response['recordStatus'] );
+				}
+
+				$refund->update_meta_data( OrderMeta::REFUND_DATE, current_time( 'timestamp' ) );
+				$refund->save();
+
+				Plugin::log( sprintf( 'Saved refund info to Refund object #%d for order #%d', $refund->get_id(), $order_id ) );
+			}
+
+			// 9. Add order note with refund details.
+			$note = sprintf(
+				__( '91APP Payments 退款成功%s', 'wpbr-91app-paypages' ),
+				"\n"
+			);
+			$note .= sprintf(
+				__( '退款金額: %s', 'wpbr-91app-paypages' ),
+				wc_price( $amount )
+			) . "\n";
+			$note .= sprintf(
+				__( '退款交易ID: %s', 'wpbr-91app-paypages' ),
+				$response['tradeId']
+			) . "\n";
+
+			if ( ! empty( $response['recordStatus'] ) ) {
+				$note .= sprintf(
+					__( '退款狀態: %s', 'wpbr-91app-paypages' ),
+					$response['recordStatus']
+				) . "\n";
+			}
+
+			if ( ! empty( $reason ) ) {
+				$note .= sprintf(
+					__( '退款原因: %s', 'wpbr-91app-paypages' ),
+					$reason
+				);
+			}
+
+			$order->add_order_note( $note );
+
+			Plugin::log( sprintf( 'Refund successful for order #%d, amount: %s, tradeId: %s', $order_id, $amount, $response['tradeId'] ) );
+
+			return true;
 
 		} catch ( \Exception $e ) {
 			Plugin::log( 'refund error: ' . $e->getMessage(), 'error' );

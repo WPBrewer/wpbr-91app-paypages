@@ -29,6 +29,9 @@ class Atm extends GatewayBase {
 	 * Constructor.
 	 */
 	public function __construct() {
+
+		parent::__construct();
+
 		$this->id                 = self::GATEWAY_ID;
 		$this->icon               = '';
 		$this->has_fields         = false;
@@ -38,8 +41,6 @@ class Atm extends GatewayBase {
 
 		// ATM doesn't support refunds.
 		$this->supports = array( 'products' );
-
-		parent::__construct();
 	}
 
 	/**

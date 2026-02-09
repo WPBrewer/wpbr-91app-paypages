@@ -94,4 +94,19 @@ class OrderMeta {
 	 * Order serial number for payment retry.
 	 */
 	const ORDER_SERIAL_NO = '_91app_order_serial_no';
+
+	/**
+	 * Refund trade ID from 91APP.
+	 */
+	const REFUND_TRADE_ID = '_91app_refund_trade_id';
+
+	/**
+	 * Refund record status from 91APP.
+	 */
+	const REFUND_RECORD_STATUS = '_91app_refund_record_status';
+
+	/**
+	 * Refund date timestamp.
+	 */
+	const REFUND_DATE = '_91app_refund_date';
 }
