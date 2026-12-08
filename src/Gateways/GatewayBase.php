@@ -77,6 +77,9 @@ abstract class GatewayBase extends \WC_Payment_Gateway {
 	 * Constructor.
 	 */
 	public function __construct() {
+		// Set the ID before loading settings, the settings option key is built from it.
+		$this->id = static::get_gateway_id();
+
 		// URL endpoints for callbacks (shared across all gateways).
 		$this->return_url = WC()->api_request_url( 'payment_91app_return' );
 		$this->notify_url = WC()->api_request_url( 'payment_91app_notify' );
@@ -84,11 +87,7 @@ abstract class GatewayBase extends \WC_Payment_Gateway {
 		// Load shared settings from the shared settings tab.
 		$this->load_shared_settings();
 
-		// Support refund function.
-		$this->supports = array(
-			'products',
-			'refunds',
-		);
+		$this->supports = $this->get_supports();
 
 		// Load settings.
 		$this->init_form_fields();
@@ -104,6 +103,19 @@ abstract class GatewayBase extends \WC_Payment_Gateway {
 		add_filter( 'woocommerce_gateway_title', array( $this, 'maybe_add_test_mode_label' ), 100, 2 );
 		add_action( 'woocommerce_thankyou_' . $this->id, array( $this, 'thankyou_page' ) );
 		add_action( 'woocommerce_order_details_after_order_table', array( $this, 'display_payment_details' ), 10, 1 );
+	}
+
+	/**
+	 * Get the features this gateway supports.
+	 * Override in subclasses that don't support refunds.
+	 *
+	 * @return array
+	 */
+	protected function get_supports(): array {
+		return array(
+			'products',
+			'refunds',
+		);
 	}
 
 	/**

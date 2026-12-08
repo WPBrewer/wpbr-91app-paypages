@@ -7,7 +7,7 @@
  * @wordpress-plugin
  * Plugin Name:       91APP Pay Pages for WooCommerce
  * Description:       透過 91APP 付款連結功能來提供 WooCommerce 網站付款服務
- * Version:           1.0.0
+ * Version:           1.0.1
  * Plugin URI:        https://wpbrewer.com/wpbr-91app-paypages
  * Author:            WPBrewer
  * Author URI:        https://wpbrewer.com
@@ -18,8 +18,8 @@
  * Requires Plugins:  woocommerce
  * Requires at least: 5.8
  * Requires PHP:      7.4
- * WC requires at least: 5.0
- * WC tested up to:   8.5
+ * WC requires at least: 6.0
+ * WC tested up to:   10.5
  */
 
 // If this file is called directly, abort.
@@ -30,7 +30,7 @@ if ( ! defined( 'WPINC' ) ) {
 define( 'PAYMENT91_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'PAYMENT91_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PAYMENT91_BASENAME', plugin_basename( __FILE__ ) );
-define( 'PAYMENT91_VERSION', '1.0.0' );
+define( 'PAYMENT91_VERSION', '1.0.1' );
 
 // Load Composer autoloader.
 if ( file_exists( plugin_dir_path( __FILE__ ) . 'vendor/autoload.php' ) ) {

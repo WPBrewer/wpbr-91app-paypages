@@ -30,15 +30,13 @@ class Installment extends GatewayBase {
 	 */
 	public function __construct() {
 
-		parent::__construct();
-
-		$this->id                 = self::GATEWAY_ID;
 		$this->icon               = '';
 		$this->has_fields         = false;
 		$this->order_button_text  = __( '前往信用卡分期付款', 'wpbr-91app-paypages' );
 		$this->method_title       = __( '91APP 信用卡分期', 'wpbr-91app-paypages' );
 		$this->method_description = __( '透過 91APP Payments 使用信用卡分期付款', 'wpbr-91app-paypages' );
 
+		parent::__construct();
 	}
 
 	/**

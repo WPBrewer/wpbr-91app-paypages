@@ -30,17 +30,13 @@ class Atm extends GatewayBase {
 	 */
 	public function __construct() {
 
-		parent::__construct();
-
-		$this->id                 = self::GATEWAY_ID;
 		$this->icon               = '';
 		$this->has_fields         = false;
 		$this->order_button_text  = __( '前往 ATM 轉帳付款', 'wpbr-91app-paypages' );
 		$this->method_title       = __( '91APP ATM 轉帳', 'wpbr-91app-paypages' );
 		$this->method_description = __( '透過 91APP Payments 使用 ATM 轉帳付款', 'wpbr-91app-paypages' );
 
-		// ATM doesn't support refunds.
-		$this->supports = array( 'products' );
+		parent::__construct();
 	}
 
 	/**
@@ -74,6 +70,16 @@ class Atm extends GatewayBase {
 	 */
 	public static function get_gateway_id(): string {
 		return self::GATEWAY_ID;
+	}
+
+	/**
+	 * Get the features this gateway supports.
+	 * ATM doesn't support refunds.
+	 *
+	 * @return array
+	 */
+	protected function get_supports(): array {
+		return array( 'products' );
 	}
 
 	/**

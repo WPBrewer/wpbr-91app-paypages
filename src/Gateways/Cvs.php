@@ -30,9 +30,6 @@ class Cvs extends GatewayBase {
 	 */
 	public function __construct() {
 
-		parent::__construct();
-
-		$this->id                 = self::GATEWAY_ID;
 		$this->icon               = '';
 		$this->has_fields         = false;
 		$this->order_button_text  = __( '前往超商代碼付款', 'wpbr-91app-paypages' );
@@ -41,9 +38,8 @@ class Cvs extends GatewayBase {
 
 		// CVS minimum amount is 30 TWD.
 		$this->min_amount = 30;
-		
-		// CVS doesn't support refunds.
-		$this->supports = array( 'products' );
+
+		parent::__construct();
 	}
 
 	/**
@@ -79,6 +75,16 @@ class Cvs extends GatewayBase {
 	 */
 	public static function get_gateway_id(): string {
 		return self::GATEWAY_ID;
+	}
+
+	/**
+	 * Get the features this gateway supports.
+	 * CVS doesn't support refunds.
+	 *
+	 * @return array
+	 */
+	protected function get_supports(): array {
+		return array( 'products' );
 	}
 
 	/**
