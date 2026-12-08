@@ -1,338 +1,708 @@
-# Copyright (C) 2024 WPBrewer
+# Copyright (C) 2026 WPBrewer
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: 91APP Pay Pages for WooCommerce 1.0.0\n"
+"Project-Id-Version: 91APP Pay Pages for WooCommerce 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wpbrewer.com\n"
-"POT-Creation-Date: 2024-01-01 00:00:00+0000\n"
+"Last-Translator: WPBrewer\n"
+"Language-Team: WPBrewer\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2024-01-01 00:00:00+0000\n"
-"Last-Translator: WPBrewer\n"
-"Language-Team: Chinese (Taiwan)\n"
-"Language: zh_TW\n"
-"X-Generator: WP-CLI\n"
-"X-Domain: wpbr-91app-pay-pages\n"
+"POT-Creation-Date: 2026-12-08T09:02:30+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: wpbr-91app-paypages\n"
 
-#: wpbr-91app-pay-pages.php
-msgid "91APP Pay Pages 需要 WooCommerce，請先安裝並啟用 WooCommerce！"
+#. Plugin Name of the plugin
+#: wpbr-91app-paypages.php
+msgid "91APP Pay Pages for WooCommerce"
 msgstr ""
 
-#: src/Plugin.php
-msgid "設定"
+#. Plugin URI of the plugin
+#: wpbr-91app-paypages.php
+msgid "https://wpbrewer.com/wpbr-91app-paypages"
 msgstr ""
 
-#: src/Api/Payment91Api.php
-msgid "API 請求失敗。HTTP 狀態碼: %1$d, 回應: %2$s"
+#. Description of the plugin
+#: wpbr-91app-paypages.php
+msgid "透過 91APP 付款連結功能來提供 WooCommerce 網站付款服務"
 msgstr ""
 
-#: src/Api/Payment91Api.php
-msgid "待付款"
+#. Author of the plugin
+#: wpbr-91app-paypages.php
+msgid "WPBrewer"
 msgstr ""
 
-#: src/Api/Payment91Api.php
-msgid "付款失敗"
+#. Author URI of the plugin
+#: wpbr-91app-paypages.php
+msgid "https://wpbrewer.com"
 msgstr ""
 
-#: src/Api/Payment91Api.php
-msgid "付款取消"
-msgstr ""
-
-#: src/Api/Payment91Api.php
-msgid "付款成功"
-msgstr ""
-
-#: src/Api/Payment91Api.php
-msgid "未知狀態"
-msgstr ""
-
-#: src/Api/Payment91Api.php
-msgid "信用卡"
-msgstr ""
-
-#: src/Gateways/Payment91Gateway.php
-msgid "前往 91APP 付款"
-msgstr ""
-
-#: src/Gateways/Payment91Gateway.php
-msgid "91APP Payments"
-msgstr ""
-
-#: src/Gateways/Payment91Gateway.php
-msgid "透過 91APP Payments 提供信用卡付款功能"
-msgstr ""
-
-#: src/Gateways/Payment91Gateway.php
-msgid "測試模式"
-msgstr ""
-
-#: src/Gateways/Payment91Gateway.php
-msgid "我們已收到您的訂單，但付款狀態需要確認。如有問題請聯繫客服。"
-msgstr ""
-
-#: src/Gateways/Payment91Gateway.php
-msgid "我們已收到您的訂單，但正在等待付款。請重新付款。"
-msgstr ""
-
-#: src/Gateways/Payment91Gateway.php
-msgid "91APP Payments 付款資訊"
-msgstr ""
-
-#: src/Gateways/Payment91Gateway.php
-msgid "交易編號"
-msgstr ""
-
-#: src/Gateways/Payment91Gateway.php
-msgid "卡號資訊"
-msgstr ""
-
-#: src/Gateways/Payment91Gateway.php
-msgid "授權碼"
-msgstr ""
-
-#: src/Gateways/Payment91Request.php
-msgid "找不到訂單"
-msgstr ""
-
-#: src/Gateways/Payment91Request.php
-msgid "無法取得 91APP Payments 付款連結"
-msgstr ""
-
-#: src/Gateways/Payment91Request.php
-msgid "等待 91APP Payments 付款中..."
-msgstr ""
-
-#: src/Gateways/Payment91Request.php
-msgid "[91APP Payments] 付款請求失敗: %s"
-msgstr ""
-
-#: src/Gateways/Payment91Request.php
-msgid "找不到訂單 #%d"
-msgstr ""
-
-#: src/Gateways/Payment91Request.php
-msgid "找不到 91APP Payments 交易編號，無法執行退款"
-msgstr ""
-
-#: src/Gateways/Payment91Request.php
-msgid "91APP Payments 退款失敗: %s"
-msgstr ""
-
-#: src/Gateways/Payment91Request.php
-msgid "未知錯誤"
-msgstr ""
-
-#: src/Gateways/Payment91Request.php
-msgid "91APP Payments 退款成功。退款金額: %1$s, 退款編號: %2$s"
-msgstr ""
-
-#: src/Gateways/Payment91Request.php
-msgid "91APP Payments 退款發生錯誤: %s"
-msgstr ""
-
-#: src/Gateways/Payment91Response.php
-msgid "交易異常: 結帳金額與訂單金額不一致"
-msgstr ""
-
-#: src/Gateways/Payment91Response.php
-msgid "交易狀態異常，請聯繫 91APP 確認"
-msgstr ""
-
-#: src/Gateways/Payment91Response.php
-msgid "付款已取消"
-msgstr ""
-
-#: src/Gateways/Payment91Response.php
-msgid "交易狀態：%s"
-msgstr ""
-
-#: src/Gateways/Payment91Response.php
-msgid "91APP Payments 交易編號：%s"
-msgstr ""
-
-#: src/Gateways/Payment91Response.php
-msgid "交易時間：%s"
-msgstr ""
-
-#: src/Gateways/Payment91Response.php
-msgid "交易金額：%s"
-msgstr ""
-
-#: src/Gateways/Payment91Response.php
-msgid "支付方式：%s"
-msgstr ""
-
-#: src/Gateways/Payment91Response.php
-msgid "卡號資訊：%s"
-msgstr ""
-
-#: src/Gateways/Payment91Response.php
-msgid "授權碼：%s"
-msgstr ""
-
-#: src/Gateways/Payment91Response.php
-msgid "是否分期：%s"
-msgstr ""
-
-#: src/Gateways/Payment91Response.php
-msgid "是"
-msgstr ""
-
-#: src/Gateways/Payment91Response.php
-msgid "否"
-msgstr ""
-
-#: src/Gateways/Payment91Response.php
-msgid "分期期數：%s期"
-msgstr ""
-
-#: src/Gateways/Payment91Response.php
-msgid "分期首期付款金額：%s"
-msgstr ""
-
-#: src/Gateways/Payment91Response.php
-msgid "分期每期付款金額：%s"
-msgstr ""
-
-#: includes/settings/settings-payment91.php
+#: includes/settings/ApplePaySetting.php:18
+#: includes/settings/AtmSetting.php:18
+#: includes/settings/CreditCardSetting.php:18
+#: includes/settings/CvsSetting.php:18
+#: includes/settings/InstallmentSetting.php:18
 msgid "啟用/停用"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
-msgid "啟用 91APP Payments"
+#: includes/settings/ApplePaySetting.php:20
+msgid "啟用 91APP Apple Pay 付款"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
+#: includes/settings/ApplePaySetting.php:25
+#: includes/settings/AtmSetting.php:25
+#: includes/settings/CreditCardSetting.php:25
+#: includes/settings/CvsSetting.php:25
+#: includes/settings/InstallmentSetting.php:25
 msgid "付款方式名稱"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
+#: includes/settings/ApplePaySetting.php:27
+#: includes/settings/AtmSetting.php:27
+#: includes/settings/CreditCardSetting.php:27
+#: includes/settings/CvsSetting.php:27
+#: includes/settings/InstallmentSetting.php:27
 msgid "客戶在結帳時看到的付款方式名稱"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
-msgid "信用卡付款"
+#: includes/settings/ApplePaySetting.php:28
+#: src/Api/Payment91Api.php:305
+msgid "Apple Pay"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
+#: includes/settings/ApplePaySetting.php:33
+#: includes/settings/AtmSetting.php:33
+#: includes/settings/CreditCardSetting.php:33
+#: includes/settings/CvsSetting.php:33
+#: includes/settings/InstallmentSetting.php:33
 msgid "付款說明"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
+#: includes/settings/ApplePaySetting.php:35
+#: includes/settings/AtmSetting.php:35
+#: includes/settings/CreditCardSetting.php:35
+#: includes/settings/CvsSetting.php:35
+#: includes/settings/InstallmentSetting.php:35
 msgid "客戶在結帳頁面看到的付款說明"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
-msgid "透過 91APP Payments 安全地使用信用卡付款"
+#: includes/settings/ApplePaySetting.php:36
+msgid "使用 Apple Pay 快速安全付款"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
-msgid "API 設定"
+#: includes/settings/AtmSetting.php:20
+msgid "啟用 91APP ATM 轉帳付款"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
-msgid "請至 %s 取得 API 金鑰"
+#: includes/settings/AtmSetting.php:28
+#: src/Api/Payment91Api.php:306
+msgid "ATM 轉帳"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
-msgid "啟用測試模式"
+#: includes/settings/AtmSetting.php:36
+msgid "使用 ATM 或網路銀行轉帳付款"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
-msgid "啟用後將使用測試環境 API"
+#: includes/settings/AtmSetting.php:41
+msgid "繳費期限（天）"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
-msgid "API Key"
+#: includes/settings/AtmSetting.php:43
+msgid "虛擬帳號的有效天數，最短為 1 天"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
-msgid "91APP Payments 提供的 N1 API KEY"
+#: includes/settings/CreditCardSetting.php:20
+msgid "啟用 91APP 信用卡付款"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
-msgid "API Secret"
+#: includes/settings/CreditCardSetting.php:28
+msgid "信用卡付款"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
-msgid "91APP Payments 提供的 Shared Secret"
+#: includes/settings/CreditCardSetting.php:36
+msgid "使用信用卡安全付款"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
-msgid "訂單狀態設定"
+#: includes/settings/CvsSetting.php:20
+msgid "啟用 91APP 超商代碼付款"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
-msgid "設定不同付款結果對應的訂單狀態"
+#: includes/settings/CvsSetting.php:28
+#: src/Api/Payment91Api.php:307
+msgid "超商代碼"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
-msgid "待付款狀態"
+#: includes/settings/CvsSetting.php:36
+msgid "取得代碼後至超商繳費"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
-msgid "客戶前往付款時的訂單狀態"
+#: includes/settings/CvsSetting.php:41
+msgid "繳費期限（小時）"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
-msgctxt "Order status"
+#: includes/settings/CvsSetting.php:43
+msgid "繳費代碼的有效時數，最短 2 小時，最長 168 小時"
+msgstr ""
+
+#: includes/settings/InstallmentSetting.php:20
+msgid "啟用 91APP 信用卡分期付款"
+msgstr ""
+
+#: includes/settings/InstallmentSetting.php:28
+msgid "信用卡分期付款"
+msgstr ""
+
+#: includes/settings/InstallmentSetting.php:36
+msgid "使用信用卡分期付款"
+msgstr ""
+
+#: includes/settings/InstallmentSetting.php:41
+#: src/Admin/OrderMetaBoxes.php:188
+#: src/Gateways/GatewayBase.php:309
+msgid "分期期數"
+msgstr ""
+
+#: includes/settings/InstallmentSetting.php:44
+msgid "選擇要提供的分期期數，顧客可於付款頁面選擇"
+msgstr ""
+
+#: includes/settings/InstallmentSetting.php:48
+msgid "3期"
+msgstr ""
+
+#: includes/settings/InstallmentSetting.php:49
+msgid "6期"
+msgstr ""
+
+#: includes/settings/InstallmentSetting.php:50
+msgid "9期"
+msgstr ""
+
+#: includes/settings/InstallmentSetting.php:51
+msgid "12期"
+msgstr ""
+
+#: includes/settings/InstallmentSetting.php:52
+msgid "18期"
+msgstr ""
+
+#: includes/settings/InstallmentSetting.php:53
+msgid "24期"
+msgstr ""
+
+#: includes/settings/InstallmentSetting.php:54
+msgid "30期"
+msgstr ""
+
+#: src/Admin/OrderMetaBoxes.php:94
+msgid "91APP Payments Detail"
+msgstr ""
+
+#: src/Admin/OrderMetaBoxes.php:136
+#: src/Gateways/GatewayBase.php:253
+msgid "商店訂單編號"
+msgstr ""
+
+#: src/Admin/OrderMetaBoxes.php:139
+#: src/Gateways/GatewayBase.php:258
+msgid "交易編號"
+msgstr ""
+
+#: src/Admin/OrderMetaBoxes.php:144
+#: src/Admin/OrderMetaBoxes.php:146
+msgid "付款連結"
+msgstr ""
+
+#: src/Admin/OrderMetaBoxes.php:144
+#: src/Gateways/GatewayBase.php:285
+msgid "檢視"
+msgstr ""
+
+#: src/Admin/OrderMetaBoxes.php:150
+msgid "支付方式"
+msgstr ""
+
+#: src/Admin/OrderMetaBoxes.php:156
+#: src/Admin/OrderMetaBoxes.php:158
+#: src/Gateways/GatewayBase.php:264
+msgid "付款狀態"
+msgstr ""
+
+#: src/Admin/OrderMetaBoxes.php:162
+#: src/Gateways/GatewayBase.php:273
+msgid "付款時間"
+msgstr ""
+
+#: src/Admin/OrderMetaBoxes.php:166
+#: src/Gateways/GatewayBase.php:292
+msgid "銀行代碼"
+msgstr ""
+
+#: src/Admin/OrderMetaBoxes.php:167
+#: src/Gateways/GatewayBase.php:293
+msgid "銀行名稱"
+msgstr ""
+
+#: src/Admin/OrderMetaBoxes.php:168
+#: src/Gateways/GatewayBase.php:294
+msgid "虛擬帳號"
+msgstr ""
+
+#: src/Admin/OrderMetaBoxes.php:169
+#: src/Admin/OrderMetaBoxes.php:176
+#: src/Gateways/GatewayBase.php:295
+#: src/Gateways/GatewayBase.php:299
+msgid "繳費期限"
+msgstr ""
+
+#: src/Admin/OrderMetaBoxes.php:174
+#: src/Gateways/GatewayBase.php:297
+msgid "繳費超商"
+msgstr ""
+
+#: src/Admin/OrderMetaBoxes.php:175
+#: src/Gateways/GatewayBase.php:298
+msgid "繳費代碼"
+msgstr ""
+
+#: src/Admin/OrderMetaBoxes.php:182
+msgid "是否分期"
+msgstr ""
+
+#: src/Admin/OrderMetaBoxes.php:182
+#: src/Gateways/Payment91Response.php:471
+msgid "是"
+msgstr ""
+
+#: src/Admin/OrderMetaBoxes.php:182
+#: src/Gateways/Payment91Response.php:471
+msgid "否"
+msgstr ""
+
+#: src/Admin/OrderMetaBoxes.php:191
+#: src/Gateways/GatewayBase.php:312
+msgid "首期金額"
+msgstr ""
+
+#: src/Admin/OrderMetaBoxes.php:194
+#: src/Gateways/GatewayBase.php:315
+msgid "每期金額"
+msgstr ""
+
+#. translators: %1$d: HTTP status code, %2$s: response body
+#: src/Api/Payment91Api.php:258
+#, php-format
+msgid "API 請求失敗。HTTP 狀態碼: %1$d, 回應: %2$s"
+msgstr ""
+
+#: src/Api/Payment91Api.php:276
 msgid "待付款"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
-msgctxt "Order status"
-msgid "保留中"
+#: src/Api/Payment91Api.php:277
+msgid "付款失敗"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
-msgid "付款成功狀態"
+#: src/Api/Payment91Api.php:278
+msgid "付款取消"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
-msgid "付款成功後的訂單狀態"
+#: src/Api/Payment91Api.php:279
+msgid "付款成功"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
-msgctxt "Order status"
-msgid "處理中"
+#: src/Api/Payment91Api.php:280
+msgid "請款成功"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
-msgctxt "Order status"
-msgid "已完成"
+#: src/Api/Payment91Api.php:281
+msgid "部分退款成功"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
+#: src/Api/Payment91Api.php:282
+msgid "全部退款成功"
+msgstr ""
+
+#. translators: %d: status code
+#: src/Api/Payment91Api.php:291
+#, php-format
+msgid "未知狀態: %d"
+msgstr ""
+
+#: src/Api/Payment91Api.php:304
+msgid "信用卡"
+msgstr ""
+
+#: src/Gateways/ApplePay.php:35
+msgid "前往 Apple Pay 付款"
+msgstr ""
+
+#: src/Gateways/ApplePay.php:36
+msgid "91APP Apple Pay"
+msgstr ""
+
+#: src/Gateways/ApplePay.php:37
+msgid "透過 91APP Payments 使用 Apple Pay 付款"
+msgstr ""
+
+#: src/Gateways/Atm.php:35
+msgid "前往 ATM 轉帳付款"
+msgstr ""
+
+#: src/Gateways/Atm.php:36
+msgid "91APP ATM 轉帳"
+msgstr ""
+
+#: src/Gateways/Atm.php:37
+msgid "透過 91APP Payments 使用 ATM 轉帳付款"
+msgstr ""
+
+#: src/Gateways/CreditCard.php:35
+msgid "前往信用卡付款"
+msgstr ""
+
+#: src/Gateways/CreditCard.php:36
+msgid "91APP 信用卡"
+msgstr ""
+
+#: src/Gateways/CreditCard.php:37
+msgid "透過 91APP Payments 使用信用卡付款"
+msgstr ""
+
+#: src/Gateways/Cvs.php:35
+msgid "前往超商代碼付款"
+msgstr ""
+
+#: src/Gateways/Cvs.php:36
+msgid "91APP 超商代碼"
+msgstr ""
+
+#: src/Gateways/Cvs.php:37
+msgid "透過 91APP Payments 使用超商代碼付款"
+msgstr ""
+
+#: src/Gateways/GatewayBase.php:202
+#: src/Settings/SettingsTab.php:115
+msgid "測試模式"
+msgstr ""
+
+#: src/Gateways/GatewayBase.php:221
+msgid "我們已收到您的訂單，但付款狀態需要確認。如有問題請聯繫客服。"
+msgstr ""
+
+#: src/Gateways/GatewayBase.php:223
+msgid "我們已收到您的訂單，但正在等待付款。請重新付款。"
+msgstr ""
+
+#: src/Gateways/GatewayBase.php:245
+msgid "91APP Payments 付款資訊"
+msgstr ""
+
+#: src/Gateways/GatewayBase.php:279
+#: src/Gateways/GatewayBase.php:338
+msgid "顯示更多資訊"
+msgstr ""
+
+#: src/Gateways/GatewayBase.php:285
+msgid "付款網址"
+msgstr ""
+
+#: src/Gateways/GatewayBase.php:335
+msgid "隱藏更多資訊"
+msgstr ""
+
+#: src/Gateways/Installment.php:35
+msgid "前往信用卡分期付款"
+msgstr ""
+
+#: src/Gateways/Installment.php:36
+msgid "91APP 信用卡分期"
+msgstr ""
+
+#: src/Gateways/Installment.php:37
+msgid "透過 91APP Payments 使用信用卡分期付款"
+msgstr ""
+
+#: src/Gateways/Payment91Request.php:57
+msgid "找不到訂單"
+msgstr ""
+
+#: src/Gateways/Payment91Request.php:67
+msgid "無法取得 91APP Payments 付款連結"
+msgstr ""
+
+#: src/Gateways/Payment91Request.php:77
+msgid "等待 91APP Payments 付款中..."
+msgstr ""
+
+#. translators: %s: error message
+#: src/Gateways/Payment91Request.php:90
+#, php-format
+msgid "[91APP Payments] 付款請求失敗: %s"
+msgstr ""
+
+#. translators: %d: order ID
+#: src/Gateways/Payment91Request.php:172
+#, php-format
+msgid "找不到訂單 #%d"
+msgstr ""
+
+#: src/Gateways/Payment91Request.php:183
+msgid "此訂單未使用 91APP Payments 付款"
+msgstr ""
+
+#: src/Gateways/Payment91Request.php:194
+msgid "找不到 91APP Payments 交易編號，無法執行退款"
+msgstr ""
+
+#: src/Gateways/Payment91Request.php:208
+msgid "分期付款訂單僅支援全額退款"
+msgstr ""
+
+#: src/Gateways/Payment91Request.php:218
+msgid "付款"
+msgstr ""
+
+#: src/Gateways/Payment91Request.php:222
+msgid "訂單建立"
+msgstr ""
+
+#. translators: %s: error message
+#: src/Gateways/Payment91Request.php:239
+#, php-format
+msgid "91APP Payments 退款失敗: %s"
+msgstr ""
+
+#: src/Gateways/Payment91Request.php:249
+msgid "退款失敗：API 回應格式錯誤"
+msgstr ""
+
+#: src/Gateways/Payment91Request.php:279
+#, php-format
+msgid "91APP Payments 退款成功%s"
+msgstr ""
+
+#: src/Gateways/Payment91Request.php:283
+#, php-format
+msgid "退款金額: %s"
+msgstr ""
+
+#: src/Gateways/Payment91Request.php:287
+#, php-format
+msgid "退款交易ID: %s"
+msgstr ""
+
+#: src/Gateways/Payment91Request.php:293
+#, php-format
+msgid "退款狀態: %s"
+msgstr ""
+
+#: src/Gateways/Payment91Request.php:300
+#, php-format
+msgid "退款原因: %s"
+msgstr ""
+
+#. translators: %s: error message
+#: src/Gateways/Payment91Request.php:316
+#, php-format
+msgid "91APP Payments 退款發生錯誤: %s"
+msgstr ""
+
+#: src/Gateways/Payment91Response.php:163
+#: src/Gateways/Payment91Response.php:171
+#: src/Gateways/Payment91Response.php:421
+#, php-format
+msgid "商店訂單編號：%s"
+msgstr ""
+
+#: src/Gateways/Payment91Response.php:164
+#: src/Gateways/Payment91Response.php:445
+#, php-format
+msgid "銀行代碼：%s"
+msgstr ""
+
+#: src/Gateways/Payment91Response.php:165
+#: src/Gateways/Payment91Response.php:448
+#, php-format
+msgid "銀行名稱：%s"
+msgstr ""
+
+#: src/Gateways/Payment91Response.php:166
+#: src/Gateways/Payment91Response.php:451
+#, php-format
+msgid "虛擬帳號：%s"
+msgstr ""
+
+#: src/Gateways/Payment91Response.php:167
+#: src/Gateways/Payment91Response.php:173
+#: src/Gateways/Payment91Response.php:454
+#: src/Gateways/Payment91Response.php:464
+#, php-format
+msgid "繳費期限：%s"
+msgstr ""
+
+#: src/Gateways/Payment91Response.php:172
+#: src/Gateways/Payment91Response.php:461
+#, php-format
+msgid "繳費代碼：%s"
+msgstr ""
+
+#: src/Gateways/Payment91Response.php:241
+msgid "交易異常: 結帳金額與訂單金額不一致"
+msgstr ""
+
+#: src/Gateways/Payment91Response.php:261
+msgid "交易狀態異常，請聯繫 91APP 確認"
+msgstr ""
+
+#: src/Gateways/Payment91Response.php:331
+msgid "付款已取消"
+msgstr ""
+
+#: src/Gateways/Payment91Response.php:422
+#, php-format
+msgid "交易狀態：%s"
+msgstr ""
+
+#: src/Gateways/Payment91Response.php:423
+#, php-format
+msgid "交易編號：%s"
+msgstr ""
+
+#: src/Gateways/Payment91Response.php:426
+#, php-format
+msgid "交易時間：%s"
+msgstr ""
+
+#: src/Gateways/Payment91Response.php:427
+#, php-format
+msgid "交易金額：%s"
+msgstr ""
+
+#: src/Gateways/Payment91Response.php:430
+#, php-format
+msgid "支付方式：%s"
+msgstr ""
+
+#: src/Gateways/Payment91Response.php:471
+#, php-format
+msgid "是否分期：%s"
+msgstr ""
+
+#: src/Gateways/Payment91Response.php:476
+#, php-format
+msgid "分期期數：%s期"
+msgstr ""
+
+#: src/Gateways/Payment91Response.php:479
+#, php-format
+msgid "分期首期付款金額：%s"
+msgstr ""
+
+#: src/Gateways/Payment91Response.php:482
+#, php-format
+msgid "分期每期付款金額：%s"
+msgstr ""
+
+#: src/Plugin.php:136
+msgid "設定"
+msgstr ""
+
+#: src/Settings/SettingsTab.php:28
+msgid "91APP Payments"
+msgstr ""
+
+#: src/Settings/SettingsTab.php:47
+msgid "付款設定"
+msgstr ""
+
+#: src/Settings/SettingsTab.php:60
+msgid "General Settings"
+msgstr ""
+
+#: src/Settings/SettingsTab.php:65
+msgid "Debug Log"
+msgstr ""
+
+#: src/Settings/SettingsTab.php:68
+msgid "Log 91APP payment message"
+msgstr ""
+
+#. translators:  %s is the WooCommerce log page url
+#: src/Settings/SettingsTab.php:70
+#, php-format
+msgid "You Can find logs with source name <strong>wpbr-91app-paypages</strong> at <strong>WooCommerce -> Status -> Logs</strong>. %s"
+msgstr ""
+
+#: src/Settings/SettingsTab.php:78
+msgid "訂單狀態設定"
+msgstr ""
+
+#: src/Settings/SettingsTab.php:80
+msgid "設定不同付款結果對應的訂單狀態"
+msgstr ""
+
+#: src/Settings/SettingsTab.php:84
 msgid "付款失敗狀態"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
+#: src/Settings/SettingsTab.php:86
 msgid "付款失敗後的訂單狀態"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
+#: src/Settings/SettingsTab.php:90
 msgctxt "Order status"
 msgid "失敗"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
+#: src/Settings/SettingsTab.php:91
 msgctxt "Order status"
 msgid "已取消"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
-msgid "進階設定"
+#: src/Settings/SettingsTab.php:92
+msgctxt "Order status"
+msgid "保留中"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
-msgid "除錯日誌"
+#: src/Settings/SettingsTab.php:97
+msgid "虛擬商品自動完成"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
-msgid "啟用除錯日誌"
+#: src/Settings/SettingsTab.php:99
+msgid "虛擬商品付款成功後，自動將訂單狀態設定為「完成」"
 msgstr ""
 
-#: includes/settings/settings-payment91.php
-msgid "記錄 API 請求和回應到 WooCommerce 日誌。日誌位置: %s"
+#: src/Settings/SettingsTab.php:110
+msgid "API Settings"
+msgstr ""
+
+#: src/Settings/SettingsTab.php:117
+msgid "啟用測試模式（使用測試環境 API）"
+msgstr ""
+
+#: src/Settings/SettingsTab.php:123
+msgid "API Key"
+msgstr ""
+
+#: src/Settings/SettingsTab.php:125
+msgid "91APP Payments 提供的 N1 API KEY"
+msgstr ""
+
+#: src/Settings/SettingsTab.php:131
+msgid "API Secret"
+msgstr ""
+
+#: src/Settings/SettingsTab.php:133
+msgid "91APP Payments 提供的 Shared Secret"
+msgstr ""
+
+#: src/Settings/SettingsTab.php:204
+msgid "View logs"
+msgstr ""
+
+#: wpbr-91app-paypages.php:59
+msgid "91APP Pay Pages 需要 WooCommerce，請先安裝並啟用 WooCommerce！"
 msgstr ""
