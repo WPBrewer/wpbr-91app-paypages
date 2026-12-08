@@ -1,0 +1,35 @@
+name: Create a new wpbr-91app-paypages release
+on:
+  release:
+    types: [published]
+jobs:
+  tag:
+    name: New Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@master
+      - name: Build
+        run: |
+          composer install --no-dev --optimize-autoloader
+          mkdir -p build/wpbr-91app-paypages
+          # First create a list of files to copy, excluding unwanted files and directories
+          rsync -a --exclude=".git" --exclude="node_modules" --exclude=".github" \
+            --exclude="build" --exclude="composer.*" \
+            --exclude="docs" --exclude=".claude" --exclude="CLAUDE.md" --exclude="README.md" \
+            --exclude=".gitignore" --exclude=".*" \
+            ./ build/wpbr-91app-paypages/
+      - name: Create artifact
+        working-directory: ./build
+        run: |
+          zip -X -r wpbr-91app-paypages-${{ github.event.release.tag_name }}.zip wpbr-91app-paypages
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wpbr-91app-paypages-${{ github.event.release.tag_name }}.zip
+          path: build/wpbr-91app-paypages-${{ github.event.release.tag_name }}.zip
+      - name: Upload to release
+        uses: JasonEtco/upload-to-release@master
+        with:
+          args: build/wpbr-91app-paypages-${{ github.event.release.tag_name }}.zip application/zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
